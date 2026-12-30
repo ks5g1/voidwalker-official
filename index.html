@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VOIDWALKER STORE | Play Online or Download for Windows and Android</title>
+<title>VOIDWALKER STORE · KS5G1 | Play Online or Download for Windows and Android</title>
 <meta name="description" content="Download VOIDWALKER Chapter I for Windows or Android. Play VOIDWALKER II The Silent Scream online or download it for Windows or Android. Official games by KS_5G1.">
 <meta property="og:title" content="VOIDWALKER STORE · KS_5G1">
 <meta property="og:description" content="Choose a chapter. Play online or download the game.">
@@ -141,11 +141,39 @@
     ::-webkit-scrollbar-thumb:hover { background: #d8a256; }
   </style>
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-</head>
+<link rel="canonical" href="https://ks5g1.github.io/voidwalker-official/">
+<style>
+.art{position:relative}
+.sighting,#signal,#nv-hud{visibility:hidden}
+.sighting,#signal{display:none}
+.nv-active #nv-hud,.nv-active .sighting,.nv-active #signal{visibility:visible}
+.nv-active #nv-recharge-btn{pointer-events:auto}
+.nv-active .sighting{display:grid;place-items:center;position:absolute;right:11%;top:6%;width:52px;height:52px;border-radius:50%;background:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.nv-active .game:nth-child(2) .sighting{right:26%;top:1%}
+.sighting:before{content:"";width:7px;height:4px;border-radius:50%;background:white;box-shadow:0 0 9px 2px #8cffad,17px 0 white,17px 0 9px 2px #8cffad;transform:translateX(-9px);animation:blinkIR 4s infinite}
+@keyframes blinkIR{0%,88%,94%,100%{scale:1}91%{scale:1 .08}}
+.sighting:hover,.sighting:focus-visible{outline:1px dashed white}
+.sighting:disabled:before{animation:none;box-shadow:none;background:none;content:"✓";font:bold 22px monospace;color:white;transform:none;width:auto;height:auto}
+.nv-active #signal{display:block;margin:14px 0;background:#07120e;border-left:3px solid #87efaf;padding:12px 16px;color:#caffd6;font:14px/1.55 monospace}
+.nv-active #hero{background-image:radial-gradient(circle at var(--beamX,50%) var(--beamY,35%),#70997455,transparent 220px),linear-gradient(#04080599,#07120e),url('./hero_mansion_twilight.jpg')}
+@media(prefers-reduced-motion:reduce){.sighting:before{animation:none}}
+@media(max-width:720px){header a[href="#hero"]>div:first-child,#toggle-nv-btn i,#toggle-nv-btn svg,#nv-hud .absolute.top-16{display:none!important}header a[href="#hero"] .font-display{font-size:11px;letter-spacing:1px}#toggle-nv-btn{padding:8px;font-size:11px;white-space:nowrap}header>div:first-child{gap:2px;padding:0 8px}#nv-hud>div>div:last-child{display:none}}
+</style><style>
+.game .choices a:first-child,#launch-playcanvas-btn{
+ --edge:#4b0713;--glow:255,33,48;color:#fff6ed;background:linear-gradient(175deg,#c52b38,#941325 54%,#750e20);text-shadow:0 1px 2px #470411}
+.game .choices a:first-child:after,#launch-playcanvas-btn:after{content:'';position:absolute;bottom:-10px;right:14%;width:6px;height:11px;background:linear-gradient(#790b1c,#c1192c);border-radius:0 0 7px 7px;box-shadow:-14px -4px #790b1c,21px -3px #941023;transform-origin:top;transition:transform .35s}
+.game .choices a:first-child:hover:after,#launch-playcanvas-btn:hover:after{transform:scaleY(1.32)}
+#flock{position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden}
+#flock svg{position:absolute;width:var(--w);top:var(--y);left:-12vw;animation:flyAcross var(--t) ease-in-out var(--delay) both;fill:#06060c;filter:drop-shadow(0 0 2px #aae5bc88)}
+#flock path{transform-box:fill-box;transform-origin:center bottom;animation:beatWing .17s ease-in-out infinite alternate}
+@keyframes beatWing{to{transform:scaleY(.22)}}
+@keyframes flyAcross{0%{transform:translate(0,18vh) rotate(-18deg) scale(.5)}35%{transform:translate(42vw,-7vh) rotate(9deg)}61%{transform:translate(69vw,3vh) rotate(-7deg) scale(1.2)}100%{transform:translate(130vw,-30vh) rotate(-24deg) scale(.7)}}
+@media(prefers-reduced-motion:reduce){#flock{display:none}.game .choices a:first-child:after,#launch-playcanvas-btn:after{transition:none;transform:none}}
+</style></head>
 <body class="twilight-surface antialiased selection:bg-amber-400/30 selection:text-amber-100" data-theme="ch2">
 
   <!-- IR NIGHT-VISION CAMCORDER HUD OVERLAY (Active only when NV toggled ON) -->
-  <div id="nv-hud" class="fixed inset-0 z-40 nv-scanlines">
+  <div id="flock" aria-hidden="true"></div><div id="nv-hud" class="fixed inset-0 z-40 nv-scanlines">
     <div class="absolute inset-4 md:inset-8 border border-emerald-400/30 rounded-lg">
       <!-- Corner viewfinder brackets -->
       <div class="absolute -top-0.5 -left-0.5 w-7 h-7 border-t-2 border-l-2 border-emerald-400"></div>
@@ -156,7 +184,7 @@
       <div class="absolute top-16 left-4 md:left-6 flex items-center gap-3 font-mono-tech text-xs text-emerald-300 drop-shadow">
         <span class="inline-flex items-center gap-1.5 bg-emerald-950/75 border border-emerald-400/40 px-2.5 py-1 rounded">
           <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          HI-8 IR CAM // 0.5%/s DRAIN
+          REC · NIGHT VISION
         </span>
         <span id="nv-timecode" class="hidden sm:inline bg-emerald-950/70 px-2 py-1 rounded border border-emerald-400/30">00:00:00:00</span>
       </div>
@@ -175,7 +203,7 @@
       </div>
 
       <div class="absolute bottom-4 left-4 md:left-6 hidden sm:block font-mono-tech text-[11px] text-emerald-300/90 bg-emerald-950/75 border border-emerald-400/30 px-2.5 py-1 rounded">
-        UV LAYER REVEALED — INSPECT DOSSIER CARDS BELOW
+        LOOK FOR HIDDEN NOTES IN THE CASE FILES
       </div>
     </div>
   </div>
@@ -199,10 +227,10 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="toggle-nv-btn" type="button" title="Toggle Kaelen's IR Night-Vision Camcorder"
+        <button id="toggle-nv-btn" aria-pressed="false" type="button" title="Toggle Kaelen's IR Night-Vision Camcorder"
           class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-emerald-400/35 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/60 transition">
           <i data-lucide="video" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Night vision</span>
+          <span class="inline">Night vision</span>
           <span id="nv-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
         </button>
 
@@ -270,16 +298,16 @@ html{scroll-padding-top:65px}
 .detailsline a{color:#ffd58c;text-decoration:underline;text-underline-offset:4px}
 #trailer-source-status,#trailer-filename,#trailer-filename+span{display:none}
 #trailer-stage{min-height:300px}#trailer-player-mount{position:absolute;inset:0}
-@media(max-width:720px){.games{grid-template-columns:1fr;gap:14px;margin:16px auto}#hero{padding:88px 14px 30px}.art{height:100px;padding:0 15px 4px}.choices{padding:10px 12px 14px;gap:8px}.choices a{padding:12px;font-size:14px;min-height:46px}.art div{font-size:10px}#toggle-nv-btn,#toggle-audio-btn{display:none}#trailer-stage{min-height:345px}}
+@media(max-width:720px){.games{grid-template-columns:1fr;gap:14px;margin:16px auto}#hero{padding:88px 14px 30px}.art{height:100px;padding:0 15px 4px}.choices{padding:10px 12px 14px;gap:8px}.choices a{padding:12px;font-size:14px;min-height:46px}.art div{font-size:10px}#toggle-audio-btn{display:none}#trailer-stage{min-height:345px}}
 </style>
 <main id="hero"><div id="downloads"><h1 class="font-display">Play or download</h1><p class="mt-2 text-slate-300">Start with Chapter I or jump straight into Chapter II.</p>
         <div id="download-availability" role="status" aria-live="polite" class="hidden mb-5 rounded-xl border border-amber-400/50 bg-amber-950/30 px-4 py-3 text-amber-100 text-sm">
           <strong id="download-availability-title"></strong>
           <p id="download-availability-detail" class="mt-1"></p>
         </div>
-<div class="games">
-<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch1_bunker.jpg')"><div>Chapter I</div><h2 class="font-display">100K Proof</h2></div><div class="choices"><a id="download-ch1-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>29 MB · EXE</small></a><a id="download-apk-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/Voidwalker_Touch.apk"><i data-lucide="smartphone"></i><span>Mobile version</span><small>Android · 35 MB</small></a></div></article>
-<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch2_archway.jpg')"><div>Chapter II</div><h2 class="font-display">The Silent Scream</h2></div><div class="choices"><a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i><span>Play online</span><small>PlayCanvas ↗</small></a><a id="download-ch2-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>242 MB · EXE</small></a>
+<div id="signal" role="status" aria-live="polite"></div><div class="games">
+<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch1_bunker.jpg')"><button class="sighting" aria-label="Inspect eyes in Chapter I"></button><div>Chapter I</div><h2 class="font-display">100K Proof</h2></div><div class="choices"><a id="download-ch1-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>29 MB · EXE</small></a><a id="download-apk-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/Voidwalker_Touch.apk"><i data-lucide="smartphone"></i><span>Mobile version</span><small>Android · 35 MB</small></a></div></article>
+<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch2_archway.jpg')"><button class="sighting" aria-label="Inspect eyes in Chapter II"></button><div>Chapter II</div><h2 class="font-display">The Silent Scream</h2></div><div class="choices"><a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i><span>Play online</span><small>PlayCanvas ↗</small></a><a id="download-ch2-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>242 MB · EXE</small></a>
 <a id="download-apk2-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Android.apk"><i data-lucide="smartphone"></i><span>Mobile version</span><small>Android · 121 MB</small></a></div></article>
 </div>
 <div class="detailsline"><span>Chapter III · One Last Stream is coming soon.</span><a href="#playcanvas">Play Chapter II on this page</a></div>
@@ -1047,7 +1075,24 @@ One last message. One set of coordinates. One last stream.
     });
 
     // IR Night-Vision Camcorder Toggle (0.5%/s battery drain)
+    const irClues = [...document.querySelectorAll('.sighting')];
+    const irSignal = document.getElementById('signal');
+    function irMessage(){
+      const count=irClues.filter(c=>c.disabled).length;
+      irSignal.textContent=['REC ●  Two pairs of eyes are watching. Tap them in the chapter pictures.',
+      'REC ●  1 of 2 found. Check the other picture.',
+      'UNKNOWN VIEWER  ›  You found both of us. So who’s holding your camera?'][count];
+    }
+    irClues.forEach(c=>c.onclick=()=>{if(nvActive){c.disabled=true;irMessage()}});
+    const irHero=document.getElementById('hero');
+    irHero.addEventListener('pointermove',e=>{
+      if(!nvActive||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const r=irHero.getBoundingClientRect();
+      irHero.style.setProperty('--beamX',e.clientX-r.left+'px');
+      irHero.style.setProperty('--beamY',e.clientY-r.top+'px');
+    });
     function updateNvUi() {
+      document.getElementById('toggle-nv-btn').setAttribute('aria-pressed',String(nvActive));
       document.body.classList.toggle("nv-active", nvActive);
       const dot = document.getElementById("nv-status-dot");
       dot.className = "w-1.5 h-1.5 rounded-full " + (nvActive ? "bg-emerald-400 animate-pulse" : "bg-slate-500");
@@ -1055,8 +1100,21 @@ One last message. One set of coordinates. One last stream.
       document.getElementById("nv-battery-bar").style.width = nvBattery + "%";
     }
 
+    function flyBats(){
+      const flock=document.getElementById('flock');
+      flock.replaceChildren();
+      if(!nvActive||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      for(let i=0;i<9;i++){
+        const bat=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        bat.setAttribute('viewBox','0 0 100 46');
+        bat.style.cssText='--y:'+(16+(i*23)%59)+'%;--w:'+(32+i*6)+'px;--delay:'+(i*0.14)+'s;--t:'+(2.3+(i%4)*0.24)+'s';
+        bat.innerHTML='<path d="M50 28Q25 3 0 2Q15 12 14 25Q26 18 31 34Q40 28 50 44Q60 28 69 34Q74 18 86 25Q85 12 100 2Q75 3 50 28Z"/><polygon points="43,16 49,22 56,16 55,31 50,45 45,32"/>';
+        bat.onanimationend=e=>{if(e.target===bat)bat.remove()};
+        flock.append(bat);
+      }
+    }
     function toggleNightVision() {
-      nvActive = !nvActive;
+      nvActive = !nvActive; flyBats();
       if (nvActive) {
         if (nvBattery <= 0) nvBattery = 100.0;
         clearInterval(nvTimer);
@@ -1069,10 +1127,11 @@ One last message. One set of coordinates. One last stream.
             nvActive = false;
             clearInterval(nvTimer);
             updateNvUi();
-            showToast("IR Battery depleted (0.0%). Click IR LENS to swap cell.");
+            showToast("Battery empty. Turn night vision on again to recharge.");
           }
         }, 1000);
-        showToast("IR Night-Vision ON — UV notes revealed on Dossier cards.");
+        irClues.forEach(c=>c.disabled=false);irMessage();
+        document.getElementById('downloads').scrollIntoView({block:'start',behavior:'instant'});
       } else {
         clearInterval(nvTimer);
       }
