@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOIDWALKER — Official Franchise Portal | KS_5G1 Productions</title>
+  <title>VOIDWALKER STORE | KS_5G1 Productions</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -184,7 +184,7 @@
           <i data-lucide="eye" class="w-5 h-5 text-amber-300 group-hover:scale-110 transition"></i>
         </div>
         <div class="leading-tight">
-          <div class="font-display font-bold tracking-[0.18em] text-sm sm:text-base text-slate-100">VOIDWALKER</div>
+          <div class="font-display font-bold tracking-[0.18em] text-sm sm:text-base text-slate-100">VOIDWALKER STORE</div>
           <div class="font-mono-tech text-[10px] tracking-widest text-amber-300/80 uppercase">KS_5G1 Productions</div>
         </div>
       </a>
@@ -893,6 +893,11 @@
           </button>
         </div>
 
+        <div id="download-availability" role="status" aria-live="polite" class="hidden mb-5 rounded-xl border border-amber-400/50 bg-amber-950/30 px-4 py-3 text-amber-100 text-sm">
+          <strong id="download-availability-title"></strong>
+          <p id="download-availability-detail" class="mt-1"></p>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">If a download is temporarily unavailable, check the <a class="text-amber-300 underline" href="https://github.com/kshitizsri2011-blip/voidwalker-official/releases" target="_blank" rel="noopener noreferrer">official releases</a>. The browser game remains available when PlayCanvas is online.</p>
         <div class="grid md:grid-cols-2 gap-6">
           <!-- Chapter I Download Card -->
           <div class="bg-[#1b293b] border border-emerald-400/30 rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-xl">
@@ -998,7 +1003,7 @@
     <footer class="py-10 bg-[#0c121b] border-t border-slate-700/40 text-xs text-slate-400">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-2">
-          <span class="font-display font-bold tracking-widest text-slate-200">VOIDWALKER</span>
+          <span class="font-display font-bold tracking-widest text-slate-200">VOIDWALKER STORE</span>
           <span>•</span>
           <span>KS_5G1 Productions</span>
         </div>
@@ -1085,6 +1090,10 @@
       ch2DownloadUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe", // e.g. https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II.exe
       ch1TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/voidwalker_trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
       ch2TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_PlayCanvas_Trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
+      // Set only after the hosting provider confirms a pause and its exact end.
+      // ISO 8601 with timezone, e.g. YYYY-MM-DDTHH:mm:ssZ. Empty = no known pause.
+      downloadPauseUntil: "",
+      downloadPauseReason: "",
       ch1Sha256: "2e29ba1dd0547f45bed1859a7fea927280f1235a171ad1bac29f4b0a1697cc86"
     };
 
@@ -1448,22 +1457,55 @@
       showToast("Download URLs saved for this session.");
     });
 
-    document.getElementById("download-ch1-btn").addEventListener("click", () => {
-      if (SITE_CONFIG.ch1DownloadUrl) {
-        window.open(SITE_CONFIG.ch1DownloadUrl, "_blank", "noopener,noreferrer");
-      } else {
-        openCreatorModal();
-        showToast("Paste your GitHub Releases / Drive URL for VOIDWALKER.exe first.");
+    // A confirmed maintenance window can pause the download buttons.
+    // GitHub Pages cannot measure or predict GitHub Releases' availability from client-side code.
+    function readDownloadPause(config, now = Date.now()) {
+      const value = typeof config.downloadPauseUntil === "string" ? config.downloadPauseUntil.trim() : "";
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return null;
+      const until = Date.parse(value);
+      if (!Number.isFinite(until) || until <= now) return null;
+      const date = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(new Date(until));
+      return { until, date, reason: config.downloadPauseReason || "Downloads are temporarily paused by the store." };
+    }
+
+    function refreshDownloadAvailability() {
+      const pause = readDownloadPause(SITE_CONFIG);
+      const banner = document.getElementById("download-availability");
+      banner.classList.toggle("hidden", !pause);
+      if (pause) {
+        document.getElementById("download-availability-title").textContent = "Downloads temporarily unavailable";
+        document.getElementById("download-availability-detail").textContent = pause.reason + " Please try again after " + pause.date + " (your local time).";
       }
-    });
-    document.getElementById("download-ch2-btn").addEventListener("click", () => {
-      if (SITE_CONFIG.ch2DownloadUrl) {
-        window.open(SITE_CONFIG.ch2DownloadUrl, "_blank", "noopener,noreferrer");
-      } else {
-        openCreatorModal();
-        showToast("Attach your ~242 MB GitHub Releases URL for Chapter II first.");
+      for (const id of ["download-ch1-btn", "download-ch2-btn"]) {
+        const btn = document.getElementById(id);
+        btn.setAttribute("aria-describedby", pause ? "download-availability-detail" : "");
+        btn.title = pause ? "Downloads paused until " + pause.date : "";
       }
-    });
+      return pause;
+    }
+
+    function startChapterDownload(url, chapterName) {
+      const pause = refreshDownloadAvailability();
+      if (pause) {
+        showToast("Cannot download right now. Try again after " + pause.date + ".");
+        document.getElementById("download-availability").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (!url) {
+        showToast(chapterName + " is not available for download yet. Check the official releases.");
+        return;
+      }
+      if (!/^https:\/\//i.test(url)) {
+        showToast("This download link is invalid. Check the official releases.");
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("download-ch1-btn").addEventListener("click", () => startChapterDownload(SITE_CONFIG.ch1DownloadUrl, "Chapter I"));
+    document.getElementById("download-ch2-btn").addEventListener("click", () => startChapterDownload(SITE_CONFIG.ch2DownloadUrl, "Chapter II"));
+    refreshDownloadAvailability();
+    setInterval(refreshDownloadAvailability, 30000);
 
     // Chapter III Track toggle
     document.getElementById("notify-ch3-btn").addEventListener("click", () => {
