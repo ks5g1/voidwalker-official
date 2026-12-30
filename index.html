@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOIDWALKER STORE | KS_5G1 Productions</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<title>VOIDWALKER STORE – Play Online or Windows version &amp; Android | KS_5G1</title>
+<meta name="description" content="Download VOIDWALKER Chapter I for Windows or Android. Play VOIDWALKER II The Silent Scream online or download it for Windows or Android. Official games by KS_5G1.">
+<meta property="og:title" content="VOIDWALKER STORE · KS_5G1">
+<meta property="og:description" content="Choose a chapter. Play online or download the game.">
+<meta property="og:image" content="https://ks5g1.github.io/voidwalker-official/hero_mansion_twilight.jpg">
+  <script defer src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet" />
@@ -190,33 +194,23 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-6 text-xs font-medium tracking-wider uppercase text-slate-300">
-        <a href="#trailers" class="hover:text-amber-300 transition">Trailers</a>
-        <a href="#chapters" class="hover:text-amber-300 transition">Chapters</a>
-        <a href="#dossier" class="hover:text-amber-300 transition">Evidence Dossier</a>
-        <a href="#playcanvas" class="hover:text-amber-300 transition">Play in Browser</a>
-        <a href="#downloads" class="hover:text-amber-300 transition">Downloads</a>
-        <a href="#chapter3" class="hover:text-indigo-300 transition">Ch. III</a>
+<a href="#downloads">Games</a><a href="#trailers">Trailers</a><a href="#chapters">Story</a><a href="#dossier">Case files</a>
+
       </nav>
 
       <div class="flex items-center gap-2">
         <button id="toggle-nv-btn" type="button" title="Toggle Kaelen's IR Night-Vision Camcorder"
           class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-emerald-400/35 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/60 transition">
           <i data-lucide="video" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">IR LENS</span>
+          <span class="hidden sm:inline">Night vision</span>
           <span id="nv-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
         </button>
 
         <button id="toggle-audio-btn" type="button" title="Toggle Atmospheric Audio"
           class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-500/40 bg-slate-800/70 text-slate-200 hover:border-amber-400/50 hover:text-amber-200 transition">
           <i id="audio-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
-          <span id="audio-label" class="hidden sm:inline">AUDIO OFF</span>
+          <span id="audio-label" class="hidden sm:inline">Sound off</span>
         </button>
-
-        <a href="#playcanvas"
-          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition">
-          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-          PLAY CH. II
-        </a>
 
         <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -226,154 +220,61 @@
 
     <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#131d2b]/95 border-t border-slate-700/60 px-4 py-3 space-y-2 text-sm">
-      <a href="#trailers" class="mobile-nav-link block py-1.5 text-amber-300 hover:text-amber-200">Official Trailers</a>
-      <a href="#chapters" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Chapters Showcase</a>
-      <a href="#dossier" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Creator's Evidence Dossier</a>
-      <a href="#playcanvas" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Play Chapter II in Browser</a>
-      <a href="#downloads" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Game Downloads & Links</a>
-      <a href="#chapter3" class="mobile-nav-link block py-1.5 text-indigo-300 hover:text-indigo-200">Chapter III: One Last Stream</a>
+<a class="mobile-nav-link block" href="#downloads">Games</a><a class="mobile-nav-link block" href="#trailers">Trailers</a><a class="mobile-nav-link block" href="#chapters">Story</a><a class="mobile-nav-link block" href="#dossier">Case files</a>
+
     </div>
   </header>
 
   <!-- MAIN SITE WRAPPER -->
   <div id="site-wrapper">
 
-    <!-- ==================== 1. FULL-BLEED CINEMATIC HERO ==================== -->
-    <section id="hero" class="relative min-h-[92vh] pt-24 pb-16 flex items-end overflow-hidden">
-      <!-- Twilight Gothic Mansion Backdrop -->
-      <img id="hero-bg-img" src="./hero_mansion_twilight.jpg"
-        alt="VOIDWALKER cliffside gothic mansion under moonlight"
-        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500" />
-      <div class="absolute inset-0 hero-vignette"></div>
-
-      <!-- Subtle Floating Amber Embers -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <span class="ember w-1.5 h-1.5 left-[18%] bottom-[12%]" style="--dur:8s;--delay:0s;"></span>
-        <span class="ember w-1 h-1 left-[34%] bottom-[8%]" style="--dur:10s;--delay:2s;"></span>
-        <span class="ember w-2 h-2 left-[62%] bottom-[15%]" style="--dur:9s;--delay:1s;"></span>
-        <span class="ember w-1 h-1 left-[78%] bottom-[10%]" style="--dur:7.5s;--delay:3.2s;"></span>
-        <span class="ember w-1.5 h-1.5 left-[48%] bottom-[5%]" style="--dur:11s;--delay:4.5s;"></span>
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <div class="grid lg:grid-cols-12 gap-8 items-end">
-          <!-- Left Hero Copy -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/75 border border-amber-400/35 backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-amber-200">
-                KS_5G1 Productions • Survival Horror Anthology
-              </span>
-            </div>
-
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-[0.12em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] leading-[1.04]">
-              VOIDWALKER
-            </h1>
-
-            <p id="hero-tagline" class="text-base sm:text-lg text-slate-200/95 max-w-2xl leading-relaxed">
-              From Kaelen Vance’s 100K proof stream across sixteen sealed sites to the candlelit corridors of the Nameless King’s estate. Play Chapter II directly in your browser or download the standalone Windows builds—heavy files load only when you choose.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#playcanvas"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 shadow-xl shadow-amber-500/25 transition">
-                <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-                Play Chapter II in Browser
-              </a>
-              <a href="#trailers"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-red-900/80 hover:bg-red-800/90 text-red-50 border border-red-400/40 backdrop-blur-sm shadow-lg transition">
-                <i data-lucide="film" class="w-4 h-4 text-red-200"></i>
-                Watch Trailers
-              </a>
-              <a href="#downloads"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800/85 hover:bg-slate-700/90 text-slate-100 border border-slate-400/30 backdrop-blur-sm transition">
-                <i data-lucide="download" class="w-4 h-4 text-amber-300"></i>
-                Game Downloads
-              </a>
-              <button id="hero-nv-cta" type="button"
-                class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-mono-tech text-xs bg-emerald-950/75 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-400/35 backdrop-blur-sm transition">
-                <i data-lucide="scan-eye" class="w-4 h-4"></i>
-                Inspect with IR Lens
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Quick Chapter Selector Cards (Resident Evil / Alan Wake style) -->
-          <div class="lg:col-span-5">
-            <div class="bg-[#131d2b]/85 backdrop-blur-md border border-slate-400/20 rounded-2xl p-4 shadow-2xl space-y-2.5">
-              <div class="flex items-center justify-between px-1">
-                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-slate-400">Select Chapter Atmosphere</span>
-                <span class="font-mono-tech text-[11px] text-amber-300">3-Part Saga</span>
-              </div>
-
-              <button type="button" data-hero-chapter="ch1"
-                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-slate-600/40 bg-slate-900/55 hover:border-emerald-400/50 transition flex items-center gap-3.5">
-                <img src="./ch1_bunker.jpg" alt="Chapter I Bunker"
-                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-slate-600/50" />
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-display font-bold text-sm text-slate-100 truncate">CHAPTER I: 100K PROOF</span>
-                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">WIN .EXE</span>
-                  </div>
-                  <p class="text-xs text-slate-400 truncate">16 Sealed Sites • 0.5%/s IR Camcorder</p>
-                </div>
-              </button>
-
-              <button type="button" data-hero-chapter="ch2"
-                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-amber-400/70 bg-amber-500/10 hover:border-amber-300 transition flex items-center gap-3.5">
-                <img src="./ch2_mansion_skull.jpg" alt="Chapter II Mansion"
-                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-amber-400/40" />
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-display font-bold text-sm text-amber-200 truncate">CHAPTER II: SILENT SCREAM</span>
-                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-amber-500/25 text-amber-200">PLAYABLE</span>
-                  </div>
-                  <p class="text-xs text-slate-300 truncate">PlayCanvas 3D + 242 MB Windows Build</p>
-                </div>
-              </button>
-
-              <button type="button" data-hero-chapter="ch3"
-                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-slate-600/40 bg-slate-900/55 hover:border-indigo-400/50 transition flex items-center gap-3.5">
-                <img src="./ch3_broadcast.jpg" alt="Chapter III Broadcast"
-                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-slate-600/50" />
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-display font-bold text-sm text-slate-100 truncate">CHAPTER III: ONE LAST STREAM</span>
-                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200">COMING SOON</span>
-                  </div>
-                  <p class="text-xs text-slate-400 truncate">Status: Unannounced • Spoiler-Free</p>
-                </div>
-              </button>
-            </div>
-          </div>
+<style>
+html{scroll-padding-top:65px}
+#hero{background:linear-gradient(#080f19b8,#0f1621 98%),url('./hero_mansion_twilight.jpg') center 42%/cover;padding:clamp(100px,14vh,148px) 18px 50px}
+#downloads{max-width:980px;margin:auto}
+#downloads h1{font-size:clamp(30px,4vw,48px);line-height:1.15;font-weight:700;letter-spacing:.015em}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px auto 20px}
+.game{background:#101824;border:1px solid #485363;border-radius:16px;overflow:hidden;box-shadow:0 10px 32px #0004}
+.art{height:clamp(145px,22vh,210px);display:flex;flex-direction:column;justify-content:end;padding:0 22px 10px;background-position:center;background-size:cover}
+.art div{letter-spacing:.19em;font-size:12px;font-weight:bold;text-transform:uppercase;color:#ffd98c}
+.art h2{color:white;font-size:clamp(22px,2.5vw,31px);font-weight:bold;line-height:1.3;margin-top:4px}
+.choices{display:grid;gap:10px;padding:14px 20px 20px}
+.choices a{border-radius:9px;display:flex;align-items:center;gap:10px;background:#273548;color:white;padding:14px 16px;font-size:15px;font-weight:600;min-height:50px}
+.choices a:first-child{background:#f5c36b;color:#141923}
+.choices a:hover{filter:brightness(1.14)}
+.choices svg{width:18px;height:18px}
+.choices small{margin-left:auto;font:500 12px Inter,sans-serif;white-space:nowrap}
+.detailsline{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#c4cddd;font-size:13px}
+.detailsline a{color:#ffd58c;text-decoration:underline;text-underline-offset:4px}
+#trailer-source-status,#trailer-filename,#trailer-filename+span{display:none}
+#trailer-stage{min-height:300px}#trailer-player-mount{position:absolute;inset:0}
+@media(max-width:720px){.games{grid-template-columns:1fr;gap:14px;margin:16px auto}#hero{padding:88px 14px 30px}.art{height:100px;padding:0 15px 4px}.choices{padding:10px 12px 14px;gap:8px}.choices a{padding:12px;font-size:14px;min-height:46px}.art div{font-size:10px}#toggle-nv-btn,#toggle-audio-btn{display:none}#trailer-stage{min-height:345px}}
+</style>
+<main id="hero"><div id="downloads"><h1 class="font-display">Play or download</h1><p class="mt-2 text-slate-300">Start with Chapter I or jump straight into Chapter II.</p>
+        <div id="download-availability" role="status" aria-live="polite" class="hidden mb-5 rounded-xl border border-amber-400/50 bg-amber-950/30 px-4 py-3 text-amber-100 text-sm">
+          <strong id="download-availability-title"></strong>
+          <p id="download-availability-detail" class="mt-1"></p>
         </div>
-      </div>
-    </section>
+<div class="games">
+<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch1_bunker.jpg')"><div>Chapter I</div><h2 class="font-display">100K Proof</h2></div><div class="choices"><a id="download-ch1-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>29 MB · EXE</small></a><a id="download-apk-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/Voidwalker_Touch.apk"><i data-lucide="smartphone"></i><span>Mobile version</span><small>Android · 35 MB</small></a></div></article>
+<article class="game"><div class="art" style="background-image:linear-gradient(0deg,#101824 1%,transparent 90%),url('./ch2_archway.jpg')"><div>Chapter II</div><h2 class="font-display">The Silent Scream</h2></div><div class="choices"><a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer"><i data-lucide="play"></i><span>Play online</span><small>PlayCanvas ↗</small></a><a id="download-ch2-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe"><i data-lucide="download"></i><span>Download for Windows</span><small>242 MB · EXE</small></a>
+<a id="download-apk2-btn" href="https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Android.apk"><i data-lucide="smartphone"></i><span>Mobile version</span><small>Android · 121 MB</small></a></div></article>
+</div>
+<div class="detailsline"><span>Chapter III · One Last Stream is coming soon.</span><a href="#playcanvas">Play Chapter II on this page</a></div>
+<details class="mt-5 text-sm text-slate-400"><summary class="cursor-pointer">About the downloads</summary><p class="mt-2">The Windows games are unsigned, so you may see a security warning. You can play Chapter II online without installing it. Find file checksums on the <a class="underline" href="https://github.com/ks5g1/voidwalker-official/releases/tag/v1.0">official GitHub release</a>.</p></details></div></main>
 
     <!-- ==================== 1B. OFFICIAL TRAILERS THEATER ==================== -->
     <section id="trailers" class="py-20 bg-gradient-to-b from-[#0f1621] via-[#131d2b] to-[#0f1621] border-t border-amber-400/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-red-400">Official Media Theater</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Official Trailers</h2>
-              Watch Chapter I and Chapter II here.
-              Watch the official Chapter I and Chapter II trailers on demand. Heavy video files stream only when you hit Play—or test your local <code class="text-amber-300">.mp4</code> files directly in this player right now.
-            </p>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Trailers</h2>
+<p class="text-slate-300 mt-2">See what Kaelen caught on camera.</p>
+
+
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="local-trailer-input"
-              class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-400/35 transition">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              Test Local .mp4 Here
-            </label>
-            <input id="local-trailer-input" type="file" accept="video/mp4,video/webm,video/*" class="hidden" />
-            <button id="open-trailer-links-btn" type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/35 transition">
-              <i data-lucide="link" class="w-3.5 h-3.5"></i>
-              Attach YouTube / .mp4 URL
-            </button>
-          </div>
+
         </div>
 
         <div class="grid lg:grid-cols-12 gap-6 items-stretch">
@@ -463,7 +364,7 @@
             </button>
 
             <div class="mt-auto bg-[#162232] border border-slate-600/40 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
-              Choose a chapter to watch its trailer. Videos load only when you press Play.
+Choose a trailer, then press Play.
             </div>
           </div>
         </div>
@@ -475,8 +376,8 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-amber-300">Official Franchise Index</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Explore the Chapters</h2>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">The story</h2>
           </div>
 
           <!-- Chapter Switcher Pills -->
@@ -502,7 +403,7 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[#0d171c] via-transparent to-transparent"></div>
               <div class="absolute bottom-5 left-5 right-5">
                 <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
-                  100K PROOF EDITION • WINDOWS PC
+100K Proof · Windows and Android
                 </span>
                 <h3 class="font-display text-2xl font-bold text-white mt-2">VOIDWALKER</h3>
                 <p class="text-xs text-slate-300 mt-1">Protagonist: Kaelen Vance (@VoidVlogs)</p>
@@ -518,7 +419,7 @@
                 </div>
 
                 <p class="text-slate-200 leading-relaxed">
-                  To push <span class="text-emerald-300 font-medium">@VoidVlogs</span> from 100,000 followers to one million, urban explorer Kaelen Vance enters sixteen sealed historical and paranormal zones armed with a non-recharging Hi-8 IR camcorder and his Creator Notebook.
+Kaelen just reached 100,000 followers. To hit a million, he’s going live from 16 sealed sites. His camera battery is running out. The chat wants him to keep going.
                 </p>
 
                 <!-- Interactive Creator Notebook Preview -->
@@ -539,14 +440,14 @@
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-600/30">
                 <div class="text-xs font-mono-tech text-slate-300">
-                  File: <span class="text-white">VOIDWALKER.exe</span> • <span class="text-emerald-300">28 MB</span>
+Available on Windows and Android
                 </div>
                 <div class="flex gap-2.5">
                   <a href="#dossier" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
                     Browse All 16 Sites
                   </a>
                   <a href="#downloads" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-                    Download Ch. I
+                    Get Chapter I
                   </a>
                 </div>
               </div>
@@ -563,7 +464,7 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[#121923] via-transparent to-transparent"></div>
               <div class="absolute bottom-5 left-5 right-5">
                 <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200">
-                  PLAYCANVAS 3D + WINDOWS BUILD
+Play online or download for Windows and Android
                 </span>
                 <h3 class="font-display text-2xl font-bold text-white mt-2">VOIDWALKER II: THE SILENT SCREAM</h3>
                 <p class="text-xs text-amber-100/85 mt-1 italic">"I read your book, Kaelen. You left out a door."</p>
@@ -579,7 +480,7 @@
                 </div>
 
                 <p class="text-slate-200 leading-relaxed">
-                  Someone read Kaelen’s published account—and noticed the door he deliberately omitted. Step inside the candlelit Mansion Foyer, brave the Red Corridor, and uncover the six seals binding <span class="text-amber-300 font-medium">The Nameless King</span>, <span class="text-amber-300 font-medium">The Hollow Bride</span>, <span class="text-amber-300 font-medium">The Stringbound</span>, and <span class="text-amber-300 font-medium">The Forgotten</span>.
+Kaelen wrote a book about what happened. Someone noticed the door he left out. Tonight, he’s going back with the camera on.
                 </p>
 
                 <!-- Atmospheric Quote Strip -->
@@ -601,7 +502,7 @@
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-600/30">
                 <div class="text-xs font-mono-tech text-slate-300">
-                  Browser: <span class="text-amber-300">Instant PlayCanvas</span> • PC: <span class="text-white">~242 MB .exe</span>
+Play in your browser or download the game.
                 </div>
                 <div class="flex flex-wrap gap-2.5">
                   <a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
@@ -609,7 +510,7 @@
                   </a>
                   <a href="#playcanvas" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">Play here</a>
                   <a href="#downloads" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
-                    Windows Build
+                    Download options
                   </a>
                 </div>
               </div>
@@ -639,17 +540,17 @@
                   STATUS: IN DEVELOPMENT — COMING SOON
                 </div>
                 <p class="text-slate-200 leading-relaxed">
-                  The third chapter of the VOIDWALKER saga, <strong class="text-white">VOIDWALKER III: One Last Stream</strong>, is officially in the pipeline at KS_5G1 Productions. Story details, locations, and cast remain under wraps to preserve a spoiler-free premiere.
+Kaelen ends the stream. One viewer is still typing.
                 </p>
                 <div class="bg-[#111728] border border-indigo-400/20 rounded-xl p-4 font-mono-tech text-xs text-indigo-200/85">
-                  [TRANSMISSION LOCKED] — Check back here for official trailers, playtests, and release announcements.
+“You weren’t supposed to end it like that.”
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-indigo-400/20">
-                <span class="text-xs font-mono-tech text-slate-400">KS_5G1 Productions • Future Expansion Ready</span>
+
                 <a href="#chapter3" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition">
-                  Follow Chapter III Updates
+See Chapter III
                 </a>
               </div>
             </div>
@@ -665,13 +566,13 @@
           <div>
             <div class="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#8a1e24] font-semibold">
               <i data-lucide="folder-open" class="w-4 h-4"></i>
-              Physical Case Archive • Mind Place Board
+
             </div>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d1712] mt-1.5">
-              Recovered Field Dossiers &amp; Entities
+Case files
             </h2>
             <p class="text-sm text-[#4a3e32] mt-2 max-w-2xl">
-              Switch between Chapter II’s mansion entities and Chapter I’s sixteen sealed investigation zones. Turn on the <strong class="text-[#1d1712]">IR Lens</strong> in the top bar to reveal hidden UV notes on each card.
+Meet the figures in the mansion or explore the 16 places Kaelen visited.
             </p>
           </div>
 
@@ -795,10 +696,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-amber-300">Zero-Install Browser Gameplay</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">PlayCanvas Live Arcade</h2>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Play Chapter II online</h2>
             <p class="text-sm text-slate-300 mt-1.5">
-              Play <strong class="text-white">VOIDWALKER II: The Silent Scream</strong> right here. The game loads when you click Launch Chapter II.
+Play here, or open the game in a new tab.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -823,9 +724,9 @@
 
             <div class="relative z-10 max-w-lg space-y-4">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono-tech text-[11px]">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i> ON-DEMAND STREAM • 0 MB LOADED UNTIL CLICK
+NO DOWNLOAD NEEDED
               </div>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">VOIDWALKER II — PlayCanvas Build</h3>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">The Silent Scream</h3>
               <p class="text-sm text-slate-300">
                 No installation needed. Use headphones for directional audio.
               </p>
@@ -833,7 +734,7 @@
                 <button id="launch-playcanvas-btn" type="button"
                   class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-xl shadow-amber-500/25 transition">
                   <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                  Launch Chapter II
+Play Chapter II
                 </button>
               </div>
             </div>
@@ -869,105 +770,7 @@
             </div>
             <div class="text-xs">
               <div class="font-semibold text-white">Performance Tip</div>
-              <div class="text-slate-400">Hardware acceleration ON for smooth 60 FPS</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. UNIFIED WINDOWS DOWNLOAD HUB & CREATOR LINK CONFIG ==================== -->
-    <section id="downloads" class="py-20 bg-[#152030] border-t border-slate-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-emerald-300">Unmodified Standalone Builds</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Game Downloads</h2>
-            <p class="text-sm text-slate-300 mt-1.5 max-w-2xl">
-              Both Windows games are unsigned. Your browser or Windows may show a warning. Chapter II also runs in your browser.
-            </p>
-          </div>
-          <button id="open-creator-config-btn" type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/40 transition self-start">
-            <i data-lucide="wrench" class="w-4 h-4"></i>
-            Creator Link Manager (Attach .exe URLs)
-          </button>
-        </div>
-
-        <div id="download-availability" role="status" aria-live="polite" class="hidden mb-5 rounded-xl border border-amber-400/50 bg-amber-950/30 px-4 py-3 text-amber-100 text-sm">
-          <strong id="download-availability-title"></strong>
-          <p id="download-availability-detail" class="mt-1"></p>
-        </div>
-        <p class="text-xs text-slate-400 mb-4">If a download is temporarily unavailable, check the <a class="text-amber-300 underline" href="https://github.com/kshitizsri2011-blip/voidwalker-official/releases" target="_blank" rel="noopener noreferrer">official releases</a>. The browser game remains available when PlayCanvas is online.</p>
-        <div class="grid md:grid-cols-2 gap-6">
-          <!-- Chapter I Download Card -->
-          <div class="bg-[#1b293b] border border-emerald-400/30 rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-xl">
-            <div class="space-y-4">
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <span class="font-mono-tech text-[11px] text-emerald-300 uppercase">Chapter I • Windows PC</span>
-                  <h3 class="font-display text-2xl font-bold text-white mt-1">VOIDWALKER (100K Proof)</h3>
-                </div>
-                <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 font-mono-tech text-xs font-semibold shrink-0">28 MB</span>
-              </div>
-
-              <div class="bg-[#111b27] rounded-xl p-3.5 border border-slate-700/80 space-y-2 text-xs font-mono-tech">
-                <div class="flex justify-between text-slate-300">
-                  <span>Filename:</span><span class="text-white">VOIDWALKER.exe</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span>Integrity:</span><span class="text-emerald-300">Unmodified Original Binary</span>
-                </div>
-                <div class="pt-1 border-t border-slate-700/60">
-                  <div class="flex items-center justify-between text-slate-400 mb-1">
-                    <span>SHA-256 Checksum</span>
-                    <button id="copy-sha-btn" type="button" class="text-emerald-300 hover:underline">Copy Hash</button>
-                  </div>
-                  <div class="text-[10px] text-slate-300 break-all">2e29ba1dd0547f45bed1859a7fea927280f1235a171ad1bac29f4b0a1697cc86</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span id="ch1-link-badge" class="font-mono-tech text-[11px] text-amber-300">Ready for GitHub Releases URL</span>
-              <button id="download-ch1-btn" type="button"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-                <i data-lucide="download" class="w-4 h-4"></i> Download Ch. I · Windows
-              </button>
-              <button id="download-apk-btn" type="button" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-slate-700 text-white hover:bg-slate-600">Download Ch. I · Android APK (35 MB)</button>
-            </div>
-          </div>
-
-          <!-- Chapter II Download Card -->
-          <div class="bg-[#1b293b] border border-amber-400/35 rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-xl">
-            <div class="space-y-4">
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <span class="font-mono-tech text-[11px] text-amber-300 uppercase">Chapter II • Windows PC</span>
-                  <h3 class="font-display text-2xl font-bold text-white mt-1">VOIDWALKER II: Silent Scream</h3>
-                </div>
-                <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-200 font-mono-tech text-xs font-semibold shrink-0">~242 MB</span>
-              </div>
-
-              <div class="bg-[#111b27] rounded-xl p-3.5 border border-slate-700/80 space-y-2 text-xs font-mono-tech">
-                <div class="flex justify-between text-slate-300">
-                  <span>Windows 64-bit</span><span class="text-amber-200">242 MB</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span>Browser</span><a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline">Play on PlayCanvas ↗</a>
-                </div>
-                <div class="pt-1 border-t border-slate-700/60 text-slate-400 leading-relaxed">
-                  SHA-256 <div class="break-all">729b7f0a074fa98b9afa92bc1963205e5cc69e520766f342fea6896ffbb2a850</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span id="ch2-link-badge" class="font-mono-tech text-[11px] text-amber-300">Awaiting Release URL</span>
-              <button id="download-ch2-btn" type="button"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
-                <i data-lucide="download" class="w-4 h-4"></i> Download Ch. II · Windows
-              </button>
+              <div class="text-slate-400">If the game stutters, close other tabs.</div>
             </div>
           </div>
         </div>
@@ -989,14 +792,14 @@
           VOIDWALKER III: ONE LAST STREAM
         </h2>
         <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-          The next transmission from KS_5G1 Productions is currently in development. No spoilers—bookmark this portal for official announcements.
+One last message. One set of coordinates. One last stream.
         </p>
         <div class="pt-2">
-          <button id="notify-ch3-btn" type="button"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/25 transition">
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span id="notify-ch3-text">Track Chapter III Updates</span>
-          </button>
+<a href="#downloads" class="inline-block px-5 py-3 rounded-lg bg-slate-700 text-white">Back to games</a>
+
+
+
+
         </div>
       </div>
     </section>
@@ -1010,7 +813,7 @@
           <span>KS_5G1 Productions</span>
         </div>
         <div class="font-mono-tech text-[11px] text-slate-500">
-          Lightweight Portal Architecture • Heavy Builds &amp; PlayCanvas Load Strictly On Demand
+<a href="#downloads">Back to games ↑</a>
         </div>
       </div>
     </footer>
@@ -1034,51 +837,6 @@
     </div>
   </div>
 
-  <!-- CREATOR LINK MANAGER MODAL -->
-  <div id="creator-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#182434] text-slate-100 border border-amber-400/35 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-700 pb-3">
-        <div>
-          <div class="font-mono-tech text-[11px] uppercase tracking-widest text-amber-300">KS_5G1 Creator Config</div>
-          <h3 class="font-display text-xl font-bold mt-0.5">Attach Direct .exe Download URLs</h3>
-        </div>
-        <button id="close-creator-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-700 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Upload your 28 MB Chapter I and ~242 MB Chapter II `.exe` files to <strong class="text-white">GitHub Releases</strong> (free up to 2 GB/file) or <strong class="text-white">itch.io / Google Drive</strong>, then paste their links below to activate instant downloads in this preview.
-      </p>
-      <div class="space-y-3">
-        <div>
-          <label for="input-ch1-url" class="block font-mono-tech text-[11px] text-emerald-300 mb-1">Chapter I (.exe) Direct URL</label>
-          <input id="input-ch1-url" type="url" placeholder="https://github.com/kshitizsri2011-blip/.../releases/download/v1.0/VOIDWALKER.exe"
-            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-emerald-400" />
-        </div>
-        <div>
-          <label for="input-ch2-url" class="block font-mono-tech text-[11px] text-amber-300 mb-1">Chapter II (~242 MB .exe) Direct URL</label>
-          <input id="input-ch2-url" type="url" placeholder="https://github.com/kshitizsri2011-blip/.../releases/download/v1.0/VOIDWALKER_II.exe"
-            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-amber-400" />
-        </div>
-        <div>
-          <label for="input-trailer1-url" class="block font-mono-tech text-[11px] text-red-300 mb-1">Chapter I Trailer URL (YouTube or Direct .mp4)</label>
-          <input id="input-trailer1-url" type="url" placeholder="https://youtu.be/... or GitHub Releases .mp4 URL"
-            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-red-400" />
-        </div>
-        <div>
-          <label for="input-trailer2-url" class="block font-mono-tech text-[11px] text-red-300 mb-1">Chapter II Trailer URL (YouTube or Direct .mp4)</label>
-          <input id="input-trailer2-url" type="url" placeholder="https://youtu.be/... or GitHub Releases .mp4 URL"
-            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-red-400" />
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button id="save-creator-links" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
-          Save &amp; Activate Links
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-xs font-mono-tech text-amber-100 shadow-2xl"></div>
 
@@ -1088,31 +846,16 @@
     // =========================================================================
     const SITE_CONFIG = {
       playcanvasUrl: "https://playcanv.as/b/4e31c745",
-      apkUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/Voidwalker_Touch.apk",
-      ch1DownloadUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe", // e.g. https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe
-      ch2DownloadUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe", // e.g. https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II.exe
-      ch1TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/voidwalker_trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
-      ch2TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_PlayCanvas_Trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
+      apkUrl: "https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/Voidwalker_Touch.apk",
+      ch1DownloadUrl: "https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe", // e.g. https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe
+      ch2DownloadUrl: "https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe", // e.g. https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II.exe
+      ch1TrailerUrl: "https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/voidwalker_trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
+      ch2TrailerUrl: "https://github.com/ks5g1/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_PlayCanvas_Trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
       // Set only after the hosting provider confirms a pause and its exact end.
       // ISO 8601 with timezone, e.g. YYYY-MM-DDTHH:mm:ssZ. Empty = no known pause.
       downloadPauseUntil: "",
       downloadPauseReason: "",
       ch1Sha256: "2e29ba1dd0547f45bed1859a7fea927280f1235a171ad1bac29f4b0a1697cc86"
-    };
-
-    const HERO_PRESETS = {
-      ch1: {
-        img: "./ch1_bunker.jpg",
-        tagline: "Chapter I: 100K Proof Edition — Follow Kaelen Vance (@VoidVlogs) across sixteen sealed historical and paranormal zones with a 0.5%/s non-recharging Hi-8 IR camcorder."
-      },
-      ch2: {
-        img: "./hero_mansion_twilight.jpg",
-        tagline: "From Kaelen Vance’s 100K proof stream across sixteen sealed sites to the candlelit corridors of the Nameless King’s estate. Play Chapter II directly in your browser or download the standalone Windows builds."
-      },
-      ch3: {
-        img: "./ch3_broadcast.jpg",
-        tagline: "VOIDWALKER III: One Last Stream — Coming Soon from KS_5G1 Productions. Signal locked to keep the third chapter completely spoiler-free."
-      }
     };
 
     const NOTEBOOK_ENTRIES = {
@@ -1188,46 +931,6 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
     }
-
-    // Load saved creator links if any
-    try {
-      const saved = JSON.parse(localStorage.getItem("vw_creator_links") || "{}");
-      if (saved.ch1) SITE_CONFIG.ch1DownloadUrl = saved.ch1;
-      if (saved.ch2) SITE_CONFIG.ch2DownloadUrl = saved.ch2;
-      if (saved.t1) SITE_CONFIG.ch1TrailerUrl = saved.t1;
-      if (saved.t2) SITE_CONFIG.ch2TrailerUrl = saved.t2;
-    } catch (_) {}
-
-    function refreshLinkBadges() {
-      const b1 = document.getElementById("ch1-link-badge");
-      const b2 = document.getElementById("ch2-link-badge");
-      b1.textContent = SITE_CONFIG.ch1DownloadUrl ? "Direct Release Link Active" : "Ready for GitHub Releases URL";
-      b1.className = "font-mono-tech text-[11px] " + (SITE_CONFIG.ch1DownloadUrl ? "text-emerald-300" : "text-amber-300");
-      b2.textContent = SITE_CONFIG.ch2DownloadUrl ? "Direct Release Link Active" : "Awaiting Release URL";
-      b2.className = "font-mono-tech text-[11px] " + (SITE_CONFIG.ch2DownloadUrl ? "text-emerald-300" : "text-amber-300");
-    }
-
-    // Hero chapter atmosphere switcher
-    document.querySelectorAll(".hero-ch-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const ch = btn.dataset.heroChapter;
-        document.body.dataset.theme = ch;
-        const preset = HERO_PRESETS[ch];
-        document.getElementById("hero-bg-img").src = preset.img;
-        document.getElementById("hero-tagline").textContent = preset.tagline;
-
-        document.querySelectorAll(".hero-ch-btn").forEach(b => {
-          b.classList.remove("border-amber-400/70", "bg-amber-500/10", "border-emerald-400/70", "bg-emerald-500/10", "border-indigo-400/70", "bg-indigo-500/10");
-          b.classList.add("border-slate-600/40", "bg-slate-900/55");
-        });
-        btn.classList.remove("border-slate-600/40", "bg-slate-900/55");
-        if (ch === "ch1") btn.classList.add("border-emerald-400/70", "bg-emerald-500/10");
-        if (ch === "ch2") btn.classList.add("border-amber-400/70", "bg-amber-500/10");
-        if (ch === "ch3") btn.classList.add("border-indigo-400/70", "bg-indigo-500/10");
-
-        switchChapterTab(ch);
-      });
-    });
 
     // Chapter tabs
     function switchChapterTab(ch) {
@@ -1354,7 +1057,7 @@
       updateNvUi();
     }
     document.getElementById("toggle-nv-btn").addEventListener("click", toggleNightVision);
-    document.getElementById("hero-nv-cta").addEventListener("click", toggleNightVision);
+
     document.getElementById("nv-recharge-btn").addEventListener("click", () => {
       nvBattery = 100.0;
       updateNvUi();
@@ -1387,14 +1090,14 @@
           }
           audioGain.gain.setTargetAtTime(0.045, audioCtx.currentTime, 0.3);
         } catch (_) {}
-        lbl.textContent = "AUDIO ON";
+        lbl.textContent = "Sound on";
         icon.setAttribute("data-lucide", "volume-2");
         showToast("Ambient horror soundscape active.");
       } else {
         if (audioCtx && audioGain) {
           audioGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
         }
-        lbl.textContent = "AUDIO OFF";
+        lbl.textContent = "Sound off";
         icon.setAttribute("data-lucide", "volume-x");
       }
       if (window.lucide) lucide.createIcons();
@@ -1417,48 +1120,6 @@
     });
 
     // Copy SHA-256
-    document.getElementById("copy-sha-btn").addEventListener("click", () => {
-      const hash = SITE_CONFIG.ch1Sha256;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(hash).then(() => showToast("SHA-256 checksum copied."));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = hash; document.body.appendChild(ta); ta.select();
-        document.execCommand("copy"); document.body.removeChild(ta);
-        showToast("SHA-256 checksum copied.");
-      }
-    });
-
-    // Creator Link Manager Modal
-    function openCreatorModal() {
-      document.getElementById("input-ch1-url").value = SITE_CONFIG.ch1DownloadUrl;
-      document.getElementById("input-ch2-url").value = SITE_CONFIG.ch2DownloadUrl;
-      document.getElementById("input-trailer1-url").value = SITE_CONFIG.ch1TrailerUrl;
-      document.getElementById("input-trailer2-url").value = SITE_CONFIG.ch2TrailerUrl;
-      document.getElementById("creator-modal").classList.remove("hidden");
-    }
-    document.getElementById("open-creator-config-btn").addEventListener("click", openCreatorModal);
-    document.getElementById("close-creator-modal").addEventListener("click", () => {
-      document.getElementById("creator-modal").classList.add("hidden");
-    });
-    document.getElementById("save-creator-links").addEventListener("click", () => {
-      SITE_CONFIG.ch1DownloadUrl = document.getElementById("input-ch1-url").value.trim();
-      SITE_CONFIG.ch2DownloadUrl = document.getElementById("input-ch2-url").value.trim();
-      SITE_CONFIG.ch1TrailerUrl = document.getElementById("input-trailer1-url").value.trim();
-      SITE_CONFIG.ch2TrailerUrl = document.getElementById("input-trailer2-url").value.trim();
-      try {
-        localStorage.setItem("vw_creator_links", JSON.stringify({
-          ch1: SITE_CONFIG.ch1DownloadUrl,
-          ch2: SITE_CONFIG.ch2DownloadUrl,
-          t1: SITE_CONFIG.ch1TrailerUrl,
-          t2: SITE_CONFIG.ch2TrailerUrl
-        }));
-      } catch (_) {}
-      refreshLinkBadges();
-      selectTrailer(activeTrailerKey);
-      document.getElementById("creator-modal").classList.add("hidden");
-      showToast("Download URLs saved for this session.");
-    });
 
     // A confirmed maintenance window can pause the download buttons.
     // GitHub Pages cannot measure or predict GitHub Releases' availability from client-side code.
@@ -1479,7 +1140,7 @@
         document.getElementById("download-availability-title").textContent = "Downloads temporarily unavailable";
         document.getElementById("download-availability-detail").textContent = pause.reason + " Please try again after " + pause.date + " (your local time).";
       }
-      for (const id of ["download-ch1-btn", "download-ch2-btn", "download-apk-btn"]) {
+      for (const id of ["download-ch1-btn", "download-ch2-btn", "download-apk-btn", "download-apk2-btn"]) {
         const btn = document.getElementById(id);
         btn.setAttribute("aria-describedby", pause ? "download-availability-detail" : "");
         btn.title = pause ? "Downloads paused until " + pause.date : "";
@@ -1505,20 +1166,10 @@
       window.location.assign(url);
     }
 
-    document.getElementById("download-ch1-btn").addEventListener("click", () => startChapterDownload(SITE_CONFIG.ch1DownloadUrl, "Chapter I"));
-    document.getElementById("download-apk-btn").addEventListener("click", () => startChapterDownload(SITE_CONFIG.apkUrl, "Chapter I Android"));
-    document.getElementById("download-ch2-btn").addEventListener("click", () => startChapterDownload(SITE_CONFIG.ch2DownloadUrl, "Chapter II"));
+for(const a of document.querySelectorAll(".choices a[id]")) a.addEventListener("click",event=>{if(refreshDownloadAvailability()){event.preventDefault();startChapterDownload(a.href,"Game");}});
+
     refreshDownloadAvailability();
     setInterval(refreshDownloadAvailability, 30000);
-
-    // Chapter III Track toggle
-    document.getElementById("notify-ch3-btn").addEventListener("click", () => {
-      ch3Tracked = !ch3Tracked;
-      document.getElementById("notify-ch3-text").textContent = ch3Tracked
-        ? "Tracking Chapter III (Saved)"
-        : "Track Chapter III Updates";
-      showToast(ch3Tracked ? "VOIDWALKER III added to your watchlist." : "Removed from watchlist.");
-    });
 
     // Mobile Menu
     document.getElementById("mobile-menu-btn").addEventListener("click", () => {
@@ -1612,8 +1263,8 @@
       }
       const url = getTrailerUrl(activeTrailerKey);
       if (!url) {
-        openCreatorModal();
-        showToast("Paste a YouTube / .mp4 URL—or click 'Test Local .mp4 Here' to play directly from your PC.");
+showToast("This trailer is unavailable.");
+
         return;
       }
       const mount = document.getElementById("trailer-player-mount");
@@ -1632,24 +1283,14 @@
       c.addEventListener("click", () => selectTrailer(c.dataset.trailer));
     });
     document.getElementById("trailer-play-btn").addEventListener("click", playActiveTrailer);
-    document.getElementById("open-trailer-links-btn").addEventListener("click", openCreatorModal);
-    document.getElementById("local-trailer-input").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const targetKey = activeTrailerKey === "ch3" ? "ch2" : activeTrailerKey;
-      if (localTrailerBlobs[targetKey]) URL.revokeObjectURL(localTrailerBlobs[targetKey]);
-      localTrailerBlobs[targetKey] = URL.createObjectURL(file);
-      selectTrailer(targetKey);
-      playActiveTrailer();
-      showToast(`Playing local trailer: ${file.name}`);
-    });
 
     // Init
     selectTrailer("ch2");
     renderSites();
-    refreshLinkBadges();
-    if (window.lucide) lucide.createIcons();
+    
+    window.addEventListener("DOMContentLoaded",()=>{if (window.lucide) lucide.createIcons()});
   </script>
 </body>
 </html>
+
 
