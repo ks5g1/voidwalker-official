@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOIDWALKER — Official Franchise Portal | KS_5G1 Productions</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-twilight: #0f1621;
+      --bg-slate: #162130;
+      --bg-card: #1b2838;
+      --parchment: #efe7d8;
+      --parchment-deep: #e2d6c0;
+      --ink: #1e1915;
+      --gold: #d8a256;
+      --gold-soft: #f0cf95;
+      --crimson: #b5262e;
+      --phosphor: #3ee08e;
+      --accent: #d8a256;
+      --accent-glow: rgba(216, 162, 86, 0.25);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-twilight);
+      color: #e6ecf5;
+      overflow-x: hidden;
+      transition: filter 0.35s ease, background-color 0.4s ease;
+    }
+
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .font-typewriter { font-family: 'Special Elite', 'Courier New', monospace; }
+
+    /* Dynamic chapter theme accents */
+    body[data-theme="ch1"] { --accent: #3ee08e; --accent-glow: rgba(62, 224, 142, 0.24); }
+    body[data-theme="ch2"] { --accent: #d8a256; --accent-glow: rgba(216, 162, 86, 0.26); }
+    body[data-theme="ch3"] { --accent: #818cf8; --accent-glow: rgba(129, 140, 248, 0.26); }
+
+    /* Atmospheric multi-tone backdrop (never flat black) */
+    .twilight-surface {
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(216, 162, 86, 0.14), transparent 60%),
+        radial-gradient(900px 550px at 12% 20%, rgba(56, 98, 148, 0.22), transparent 62%),
+        linear-gradient(180deg, #0f1621 0%, #141f2d 50%, #101926 100%);
+    }
+
+    /* Warm Aged Parchment Dossier Band (Alan Wake 2 / Resident Evil Files contrast) */
+    .parchment-band {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 252, 245, 0.75), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(196, 174, 140, 0.45), transparent 55%),
+        linear-gradient(180deg, #f1e9da 0%, #e7dcc8 100%);
+      color: var(--ink);
+      position: relative;
+    }
+
+    .paper-card {
+      background: #faf5eb;
+      color: #1e1915;
+      border: 1px solid rgba(110, 88, 62, 0.25);
+      box-shadow: 0 14px 30px -12px rgba(24, 18, 12, 0.28), 0 2px 6px rgba(24, 18, 12, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .paper-card:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 22px 40px -14px rgba(24, 18, 12, 0.36);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #d93840, #8a161c 75%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.28), 0 4px 10px rgba(138, 22, 28, 0.45);
+    }
+
+    /* Subtle animated mist & film grain */
+    .hero-vignette {
+      background:
+        linear-gradient(180deg, rgba(15, 22, 33, 0.55) 0%, rgba(15, 22, 33, 0.22) 38%, rgba(15, 22, 33, 0.88) 84%, #0f1621 100%),
+        linear-gradient(90deg, rgba(15, 22, 33, 0.82) 0%, rgba(15, 22, 33, 0.25) 55%, rgba(15, 22, 33, 0.45) 100%);
+    }
+
+    @keyframes emberFloat {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(-140px) translateX(26px) scale(0.5); opacity: 0; }
+    }
+    .ember {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffe4a8 0%, #d8a256 60%, transparent 100%);
+      pointer-events: none;
+      animation: emberFloat var(--dur, 7s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* IR Night-Vision Camcorder Mode (VOIDWALKER signature mechanic) */
+    body.nv-active {
+      background-color: #07140d;
+    }
+    body.nv-active #site-wrapper {
+      filter: sepia(100%) hue-rotate(82deg) saturate(215%) contrast(1.12) brightness(0.96);
+    }
+    #nv-hud {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    body.nv-active #nv-hud {
+      opacity: 1;
+    }
+    .nv-scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    .uv-secret {
+      display: none;
+    }
+    body.nv-active .uv-secret {
+      display: block;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1621; }
+    ::-webkit-scrollbar-thumb { background: #2c3e55; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d8a256; }
+  </style>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+</head>
+<body class="twilight-surface antialiased selection:bg-amber-400/30 selection:text-amber-100" data-theme="ch2">
+
+  <!-- IR NIGHT-VISION CAMCORDER HUD OVERLAY (Active only when NV toggled ON) -->
+  <div id="nv-hud" class="fixed inset-0 z-40 nv-scanlines">
+    <div class="absolute inset-4 md:inset-8 border border-emerald-400/30 rounded-lg">
+      <!-- Corner viewfinder brackets -->
+      <div class="absolute -top-0.5 -left-0.5 w-7 h-7 border-t-2 border-l-2 border-emerald-400"></div>
+      <div class="absolute -top-0.5 -right-0.5 w-7 h-7 border-t-2 border-r-2 border-emerald-400"></div>
+      <div class="absolute -bottom-0.5 -left-0.5 w-7 h-7 border-b-2 border-l-2 border-emerald-400"></div>
+      <div class="absolute -bottom-0.5 -right-0.5 w-7 h-7 border-b-2 border-r-2 border-emerald-400"></div>
+
+      <div class="absolute top-16 left-4 md:left-6 flex items-center gap-3 font-mono-tech text-xs text-emerald-300 drop-shadow">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-950/75 border border-emerald-400/40 px-2.5 py-1 rounded">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          HI-8 IR CAM // 0.5%/s DRAIN
+        </span>
+        <span id="nv-timecode" class="hidden sm:inline bg-emerald-950/70 px-2 py-1 rounded border border-emerald-400/30">00:00:00:00</span>
+      </div>
+
+      <div class="absolute bottom-4 right-4 md:right-6 flex items-center gap-2 font-mono-tech text-xs text-emerald-200 pointer-events-auto">
+        <div class="bg-emerald-950/85 border border-emerald-400/40 px-3 py-1.5 rounded flex items-center gap-2">
+          <span>IR BATTERY:</span>
+          <strong id="nv-battery-pct">100.0%</strong>
+          <div class="w-16 h-2 bg-emerald-900 rounded overflow-hidden">
+            <div id="nv-battery-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+        <button id="nv-recharge-btn" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-semibold px-2.5 py-1.5 rounded transition">
+          SWAP CELL
+        </button>
+      </div>
+
+      <div class="absolute bottom-4 left-4 md:left-6 hidden sm:block font-mono-tech text-[11px] text-emerald-300/90 bg-emerald-950/75 border border-emerald-400/30 px-2.5 py-1 rounded">
+        UV LAYER REVEALED — INSPECT DOSSIER CARDS BELOW
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GLASS NAVIGATION BAR -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0f1621]/80 backdrop-blur-md border-b border-slate-300/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500/25 to-slate-800 border border-amber-400/40 flex items-center justify-center shadow-inner">
+          <i data-lucide="eye" class="w-5 h-5 text-amber-300 group-hover:scale-110 transition"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold tracking-[0.18em] text-sm sm:text-base text-slate-100">VOIDWALKER</div>
+          <div class="font-mono-tech text-[10px] tracking-widest text-amber-300/80 uppercase">KS_5G1 Productions</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium tracking-wider uppercase text-slate-300">
+        <a href="#trailers" class="hover:text-amber-300 transition">Trailers</a>
+        <a href="#chapters" class="hover:text-amber-300 transition">Chapters</a>
+        <a href="#dossier" class="hover:text-amber-300 transition">Evidence Dossier</a>
+        <a href="#playcanvas" class="hover:text-amber-300 transition">Play in Browser</a>
+        <a href="#downloads" class="hover:text-amber-300 transition">Downloads</a>
+        <a href="#chapter3" class="hover:text-indigo-300 transition">Ch. III</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="toggle-nv-btn" type="button" title="Toggle Kaelen's IR Night-Vision Camcorder"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-emerald-400/35 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/60 transition">
+          <i data-lucide="video" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">IR LENS</span>
+          <span id="nv-status-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        </button>
+
+        <button id="toggle-audio-btn" type="button" title="Toggle Atmospheric Audio"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-500/40 bg-slate-800/70 text-slate-200 hover:border-amber-400/50 hover:text-amber-200 transition">
+          <i id="audio-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+          <span id="audio-label" class="hidden sm:inline">AUDIO OFF</span>
+        </button>
+
+        <a href="#playcanvas"
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition">
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+          PLAY CH. II
+        </a>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#131d2b]/95 border-t border-slate-700/60 px-4 py-3 space-y-2 text-sm">
+      <a href="#trailers" class="mobile-nav-link block py-1.5 text-amber-300 hover:text-amber-200">Official Trailers</a>
+      <a href="#chapters" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Chapters Showcase</a>
+      <a href="#dossier" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Creator's Evidence Dossier</a>
+      <a href="#playcanvas" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Play Chapter II in Browser</a>
+      <a href="#downloads" class="mobile-nav-link block py-1.5 text-slate-200 hover:text-amber-300">Windows Downloads & Links</a>
+      <a href="#chapter3" class="mobile-nav-link block py-1.5 text-indigo-300 hover:text-indigo-200">Chapter III: One Last Stream</a>
+    </div>
+  </header>
+
+  <!-- MAIN SITE WRAPPER -->
+  <div id="site-wrapper">
+
+    <!-- ==================== 1. FULL-BLEED CINEMATIC HERO ==================== -->
+    <section id="hero" class="relative min-h-[92vh] pt-24 pb-16 flex items-end overflow-hidden">
+      <!-- Twilight Gothic Mansion Backdrop -->
+      <img id="hero-bg-img" src="./hero_mansion_twilight.jpg"
+        alt="VOIDWALKER cliffside gothic mansion under moonlight"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500" />
+      <div class="absolute inset-0 hero-vignette"></div>
+
+      <!-- Subtle Floating Amber Embers -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <span class="ember w-1.5 h-1.5 left-[18%] bottom-[12%]" style="--dur:8s;--delay:0s;"></span>
+        <span class="ember w-1 h-1 left-[34%] bottom-[8%]" style="--dur:10s;--delay:2s;"></span>
+        <span class="ember w-2 h-2 left-[62%] bottom-[15%]" style="--dur:9s;--delay:1s;"></span>
+        <span class="ember w-1 h-1 left-[78%] bottom-[10%]" style="--dur:7.5s;--delay:3.2s;"></span>
+        <span class="ember w-1.5 h-1.5 left-[48%] bottom-[5%]" style="--dur:11s;--delay:4.5s;"></span>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+        <div class="grid lg:grid-cols-12 gap-8 items-end">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/75 border border-amber-400/35 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span class="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-amber-200">
+                KS_5G1 Productions • Survival Horror Anthology
+              </span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-[0.12em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)] leading-[1.04]">
+              VOIDWALKER
+            </h1>
+
+            <p id="hero-tagline" class="text-base sm:text-lg text-slate-200/95 max-w-2xl leading-relaxed">
+              From Kaelen Vance’s 100K proof stream across sixteen sealed sites to the candlelit corridors of the Nameless King’s estate. Play Chapter II directly in your browser or download the standalone Windows builds—heavy files load only when you choose.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#playcanvas"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 shadow-xl shadow-amber-500/25 transition">
+                <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                Play Chapter II in Browser
+              </a>
+              <a href="#trailers"
+                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-red-900/80 hover:bg-red-800/90 text-red-50 border border-red-400/40 backdrop-blur-sm shadow-lg transition">
+                <i data-lucide="film" class="w-4 h-4 text-red-200"></i>
+                Watch Trailers
+              </a>
+              <a href="#downloads"
+                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800/85 hover:bg-slate-700/90 text-slate-100 border border-slate-400/30 backdrop-blur-sm transition">
+                <i data-lucide="download" class="w-4 h-4 text-amber-300"></i>
+                Windows Downloads
+              </a>
+              <button id="hero-nv-cta" type="button"
+                class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-mono-tech text-xs bg-emerald-950/75 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-400/35 backdrop-blur-sm transition">
+                <i data-lucide="scan-eye" class="w-4 h-4"></i>
+                Inspect with IR Lens
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Quick Chapter Selector Cards (Resident Evil / Alan Wake style) -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#131d2b]/85 backdrop-blur-md border border-slate-400/20 rounded-2xl p-4 shadow-2xl space-y-2.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-slate-400">Select Chapter Atmosphere</span>
+                <span class="font-mono-tech text-[11px] text-amber-300">3-Part Saga</span>
+              </div>
+
+              <button type="button" data-hero-chapter="ch1"
+                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-slate-600/40 bg-slate-900/55 hover:border-emerald-400/50 transition flex items-center gap-3.5">
+                <img src="./ch1_bunker.jpg" alt="Chapter I Bunker"
+                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-slate-600/50" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-sm text-slate-100 truncate">CHAPTER I: 100K PROOF</span>
+                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">WIN .EXE</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate">16 Sealed Sites • 0.5%/s IR Camcorder</p>
+                </div>
+              </button>
+
+              <button type="button" data-hero-chapter="ch2"
+                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-amber-400/70 bg-amber-500/10 hover:border-amber-300 transition flex items-center gap-3.5">
+                <img src="./ch2_mansion_skull.jpg" alt="Chapter II Mansion"
+                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-amber-400/40" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-sm text-amber-200 truncate">CHAPTER II: SILENT SCREAM</span>
+                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-amber-500/25 text-amber-200">PLAYABLE</span>
+                  </div>
+                  <p class="text-xs text-slate-300 truncate">PlayCanvas 3D + 242 MB Windows Build</p>
+                </div>
+              </button>
+
+              <button type="button" data-hero-chapter="ch3"
+                class="hero-ch-btn w-full text-left p-3 rounded-xl border border-slate-600/40 bg-slate-900/55 hover:border-indigo-400/50 transition flex items-center gap-3.5">
+                <img src="./ch3_broadcast.jpg" alt="Chapter III Broadcast"
+                  class="w-16 h-12 rounded-lg object-cover shrink-0 border border-slate-600/50" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-sm text-slate-100 truncate">CHAPTER III: ONE LAST STREAM</span>
+                    <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200">COMING SOON</span>
+                  </div>
+                  <p class="text-xs text-slate-400 truncate">Status: Unannounced • Spoiler-Free</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1B. OFFICIAL TRAILERS THEATER ==================== -->
+    <section id="trailers" class="py-20 bg-gradient-to-b from-[#0f1621] via-[#131d2b] to-[#0f1621] border-t border-amber-400/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-red-400">Official Media Theater</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Official Trailers</h2>
+            <p class="text-sm text-slate-300 mt-1.5 max-w-2xl">
+              Watch the official Chapter I and Chapter II trailers on demand. Heavy video files stream only when you hit Play—or test your local <code class="text-amber-300">.mp4</code> files directly in this player right now.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="local-trailer-input"
+              class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-400/35 transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              Test Local .mp4 Here
+            </label>
+            <input id="local-trailer-input" type="file" accept="video/mp4,video/webm,video/*" class="hidden" />
+            <button id="open-trailer-links-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/35 transition">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              Attach YouTube / .mp4 URL
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Main Cinema Stage -->
+          <div class="lg:col-span-8 flex flex-col">
+            <div id="trailer-stage" class="relative rounded-2xl overflow-hidden border border-amber-400/30 bg-[#121a26] shadow-2xl aspect-video">
+              <!-- Poster State -->
+              <div id="trailer-poster-view" class="absolute inset-0 flex flex-col justify-between p-6">
+                <img id="trailer-poster-img" src="./ch2_archway.jpg" alt="Official Trailer Poster"
+                  class="absolute inset-0 w-full h-full object-cover opacity-55 transition-all duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d141e]/95 via-[#0d141e]/45 to-[#0d141e]/60"></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <span id="trailer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/85 text-white font-mono-tech text-[11px] font-semibold shadow">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    OFFICIAL TRAILER II • 01:37
+                  </span>
+                  <span id="trailer-source-status" class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-500/40 font-mono-tech text-[11px] text-amber-200">
+                    Link YouTube / GitHub Release or Load Local .mp4
+                  </span>
+                </div>
+
+                <!-- Center Play Button -->
+                <div class="relative z-10 flex flex-col items-center justify-center text-center my-auto">
+                  <button id="trailer-play-btn" type="button"
+                    class="group w-20 h-20 rounded-full bg-amber-500/95 hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow-[0_0_40px_rgba(216,162,86,0.5)] hover:scale-105 transition">
+                    <i data-lucide="play" class="w-8 h-8 fill-current ml-1"></i>
+                  </button>
+                  <h3 id="trailer-stage-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-4 drop-shadow">
+                    VOIDWALKER II: The Silent Scream — Official PlayCanvas Trailer
+                  </h3>
+                  <p id="trailer-stage-sub" class="text-xs sm:text-sm text-slate-200/90 mt-1 max-w-lg">
+                    "I read your book, Kaelen. You left out a door." • Mansion Foyer, Red Corridor &amp; The Six Seals.
+                  </p>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-slate-300">
+                  <span id="trailer-filename">File: VOIDWALKER_II_PlayCanvas_Trailer.mp4</span>
+                  <span>16:9 HD • Lazy-Loaded</span>
+                </div>
+              </div>
+
+              <!-- Active Video / YouTube Embed Mount -->
+              <div id="trailer-player-mount" class="hidden w-full h-full bg-black"></div>
+            </div>
+          </div>
+
+          <!-- Right Playlist Selector -->
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <button type="button" data-trailer="ch2"
+              class="trailer-card text-left p-4 rounded-2xl border border-amber-400/70 bg-amber-500/10 hover:border-amber-300 transition flex gap-3.5 items-center">
+              <div class="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 border border-amber-400/40">
+                <img src="./ch2_archway.jpg" alt="Chapter II Trailer" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1 right-1 bg-slate-950/85 text-amber-200 font-mono-tech text-[9px] px-1.5 py-0.5 rounded">01:37</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-mono-tech text-[10px] text-amber-300 uppercase">Trailer 02 • PlayCanvas</div>
+                <div class="font-display font-bold text-sm text-white truncate mt-0.5">VOIDWALKER II: Silent Scream</div>
+                <div class="text-xs text-slate-300 truncate mt-0.5">The Nameless King &amp; 6 Seals</div>
+              </div>
+            </button>
+
+            <button type="button" data-trailer="ch1"
+              class="trailer-card text-left p-4 rounded-2xl border border-slate-600/40 bg-[#182434]/85 hover:border-emerald-400/50 transition flex gap-3.5 items-center">
+              <div class="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 border border-slate-600/60">
+                <img src="./ch1_bunker.jpg" alt="Chapter I Trailer" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1 right-1 bg-slate-950/85 text-emerald-200 font-mono-tech text-[9px] px-1.5 py-0.5 rounded">02:00</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-mono-tech text-[10px] text-emerald-300 uppercase">Trailer 01 • Original</div>
+                <div class="font-display font-bold text-sm text-white truncate mt-0.5">VOIDWALKER (100K Proof)</div>
+                <div class="text-xs text-slate-400 truncate mt-0.5">Kaelen Vance • 16 Sealed Sites</div>
+              </div>
+            </button>
+
+            <button type="button" data-trailer="ch3"
+              class="trailer-card text-left p-4 rounded-2xl border border-slate-600/40 bg-[#182434]/85 hover:border-indigo-400/50 transition flex gap-3.5 items-center">
+              <div class="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 border border-slate-600/60">
+                <img src="./ch3_broadcast.jpg" alt="Chapter III Teaser" class="w-full h-full object-cover opacity-75" />
+                <span class="absolute bottom-1 right-1 bg-indigo-950/90 text-indigo-200 font-mono-tech text-[9px] px-1.5 py-0.5 rounded">SOON</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-mono-tech text-[10px] text-indigo-300 uppercase">Teaser 03 • Locked</div>
+                <div class="font-display font-bold text-sm text-white truncate mt-0.5">VOIDWALKER III: One Last Stream</div>
+                <div class="text-xs text-slate-400 truncate mt-0.5">Coming Soon • Spoiler-Free</div>
+              </div>
+            </button>
+
+            <div class="mt-auto bg-[#162232] border border-slate-600/40 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-amber-200">Best Free Way to Host Trailers:</strong> Upload both `.mp4` trailers to <strong class="text-white">YouTube (Unlisted/Public)</strong> or <strong class="text-white">GitHub Releases</strong>, then paste the links in <strong class="text-white">Attach YouTube / .mp4 URL</strong>—they’ll stream smoothly on phones &amp; PCs with zero storage cost.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHAPTERS INTERACTIVE SHOWCASE ==================== -->
+    <section id="chapters" class="py-20 bg-gradient-to-b from-[#0f1621] via-[#152030] to-[#192638] border-t border-slate-400/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-amber-300">Official Franchise Index</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Explore the Chapters</h2>
+          </div>
+
+          <!-- Chapter Switcher Pills -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-900/80 border border-slate-600/40 self-start">
+            <button type="button" data-tab="ch1" class="chapter-tab px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition text-slate-300 hover:text-white">
+              Chapter I
+            </button>
+            <button type="button" data-tab="ch2" class="chapter-tab px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition bg-amber-500 text-slate-950 shadow">
+              Chapter II
+            </button>
+            <button type="button" data-tab="ch3" class="chapter-tab px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition text-slate-300 hover:text-white">
+              Chapter III
+            </button>
+          </div>
+        </div>
+
+        <!-- CHAPTER I PANEL -->
+        <div id="panel-ch1" class="chapter-panel hidden">
+          <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-emerald-400/25 shadow-2xl min-h-[340px]">
+              <img src="./ch1_bunker.jpg" alt="VOIDWALKER Chapter I Bunker"
+                class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d171c] via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+                  100K PROOF EDITION • WINDOWS PC
+                </span>
+                <h3 class="font-display text-2xl font-bold text-white mt-2">VOIDWALKER</h3>
+                <p class="text-xs text-slate-300 mt-1">Protagonist: Kaelen Vance (@VoidVlogs)</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-[#1d2b3c]/85 border border-slate-500/25 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech">
+                  <span class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300 border border-emerald-400/30">16 SEALED SITES</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600">0.5%/s IR NIGHT VISION</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-800 text-amber-200 border border-amber-400/30">CREATOR NOTEBOOK</span>
+                </div>
+
+                <p class="text-slate-200 leading-relaxed">
+                  To push <span class="text-emerald-300 font-medium">@VoidVlogs</span> from 100,000 followers to one million, urban explorer Kaelen Vance enters sixteen sealed historical and paranormal zones armed with a non-recharging Hi-8 IR camcorder and his Creator Notebook.
+                </p>
+
+                <!-- Interactive Creator Notebook Preview -->
+                <div class="bg-[#131d29] border border-slate-600/40 rounded-xl p-4">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono-tech text-[11px] uppercase tracking-wider text-emerald-300">Kaelen's Creator Notebook</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-nb="stream" class="nb-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">Live Stream</button>
+                      <button type="button" data-nb="blog" class="nb-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 border border-slate-700">Urbex Blog</button>
+                      <button type="button" data-nb="book" class="nb-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 border border-slate-700">The Book</button>
+                    </div>
+                  </div>
+                  <p id="notebook-text" class="font-typewriter text-sm text-slate-200 leading-relaxed">
+                    "LIVE FEED — 100K PROOF RUN: Chat thinks the bunkers are staged. Battery drains at 0.5% per second—once the green goes out, we walk blind."
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-600/30">
+                <div class="text-xs font-mono-tech text-slate-300">
+                  File: <span class="text-white">VOIDWALKER.exe</span> • <span class="text-emerald-300">28 MB</span>
+                </div>
+                <div class="flex gap-2.5">
+                  <a href="#dossier" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
+                    Browse All 16 Sites
+                  </a>
+                  <a href="#downloads" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                    Download Ch. I
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER II PANEL (Default Visible) -->
+        <div id="panel-ch2" class="chapter-panel">
+          <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-amber-400/35 shadow-2xl min-h-[340px]">
+              <img src="./ch2_archway.jpg" alt="VOIDWALKER II Gothic Archway"
+                class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121923] via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200">
+                  PLAYCANVAS 3D + WINDOWS BUILD
+                </span>
+                <h3 class="font-display text-2xl font-bold text-white mt-2">VOIDWALKER II: THE SILENT SCREAM</h3>
+                <p class="text-xs text-amber-100/85 mt-1 italic">"I read your book, Kaelen. You left out a door."</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-[#1d2b3c]/85 border border-amber-400/25 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono-tech">
+                  <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-200 border border-amber-400/35">6 SEALS</span>
+                  <span class="px-2.5 py-1 rounded bg-red-950/60 text-red-200 border border-red-400/35">MANSION FOYER & RED CORRIDOR</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600">PLAYCANVAS ENGINE</span>
+                </div>
+
+                <p class="text-slate-200 leading-relaxed">
+                  Someone read Kaelen’s published account—and noticed the door he deliberately omitted. Step inside the candlelit Mansion Foyer, brave the Red Corridor, and uncover the six seals binding <span class="text-amber-300 font-medium">The Nameless King</span>, <span class="text-amber-300 font-medium">The Hollow Bride</span>, <span class="text-amber-300 font-medium">The Stringbound</span>, and <span class="text-amber-300 font-medium">The Forgotten</span>.
+                </p>
+
+                <!-- Atmospheric Quote Strip -->
+                <div class="grid sm:grid-cols-3 gap-3 pt-1">
+                  <div class="bg-[#131d29] border border-slate-600/40 rounded-xl p-3.5">
+                    <div class="font-mono-tech text-[10px] text-amber-300 uppercase mb-1">Warning 01</div>
+                    <p class="font-typewriter text-xs text-slate-200">"Leave the King alone."</p>
+                  </div>
+                  <div class="bg-[#131d29] border border-slate-600/40 rounded-xl p-3.5">
+                    <div class="font-mono-tech text-[10px] text-amber-300 uppercase mb-1">Warning 02</div>
+                    <p class="font-typewriter text-xs text-slate-200">"You found his portrait."</p>
+                  </div>
+                  <div class="bg-[#131d29] border border-slate-600/40 rounded-xl p-3.5">
+                    <div class="font-mono-tech text-[10px] text-red-300 uppercase mb-1">Warning 03</div>
+                    <p class="font-typewriter text-xs text-slate-200">"Who turned him back?"</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-600/30">
+                <div class="text-xs font-mono-tech text-slate-300">
+                  Browser: <span class="text-amber-300">Instant PlayCanvas</span> • PC: <span class="text-white">~242 MB .exe</span>
+                </div>
+                <div class="flex gap-2.5">
+                  <a href="#playcanvas" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                    Launch Browser Build
+                  </a>
+                  <a href="#downloads" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">
+                    Windows Build
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER III PANEL -->
+        <div id="panel-ch3" class="chapter-panel hidden">
+          <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-indigo-400/35 shadow-2xl min-h-[340px]">
+              <img src="./ch3_broadcast.jpg" alt="VOIDWALKER III Broadcast Studio"
+                class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121629] via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-indigo-500/25 border border-indigo-400/50 text-indigo-200">
+                  COMING SOON • NO SPOILERS
+                </span>
+                <h3 class="font-display text-2xl font-bold text-white mt-2">VOIDWALKER III: ONE LAST STREAM</h3>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-[#1a2238]/90 border border-indigo-400/25 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 font-mono-tech text-xs">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+                  STATUS: IN DEVELOPMENT — COMING SOON
+                </div>
+                <p class="text-slate-200 leading-relaxed">
+                  The third chapter of the VOIDWALKER saga, <strong class="text-white">VOIDWALKER III: One Last Stream</strong>, is officially in the pipeline at KS_5G1 Productions. Story details, locations, and cast remain under wraps to preserve a spoiler-free premiere.
+                </p>
+                <div class="bg-[#111728] border border-indigo-400/20 rounded-xl p-4 font-mono-tech text-xs text-indigo-200/85">
+                  [TRANSMISSION LOCKED] — Check back here for official trailers, playtests, and release announcements.
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-indigo-400/20">
+                <span class="text-xs font-mono-tech text-slate-400">KS_5G1 Productions • Future Expansion Ready</span>
+                <a href="#chapter3" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition">
+                  Follow Chapter III Updates
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WARM PARCHMENT EVIDENCE DOSSIER (Alan Wake 2 / Resident Evil Files Contrast Band) ==================== -->
+    <section id="dossier" class="parchment-band py-20 border-y-4 border-[#3a2d20]/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#8a1e24] font-semibold">
+              <i data-lucide="folder-open" class="w-4 h-4"></i>
+              Physical Case Archive • Mind Place Board
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d1712] mt-1.5">
+              Recovered Field Dossiers &amp; Entities
+            </h2>
+            <p class="text-sm text-[#4a3e32] mt-2 max-w-2xl">
+              Switch between Chapter II’s mansion entities and Chapter I’s sixteen sealed investigation zones. Turn on the <strong class="text-[#1d1712]">IR Lens</strong> in the top bar to reveal hidden UV notes on each card.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-[#d9ccb4] border border-[#b8a586] self-start">
+            <button type="button" data-dossier="entities" class="dossier-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#1e1915] text-[#f5efe6] shadow transition">
+              Ch. II Entities (4)
+            </button>
+            <button type="button" data-dossier="sites" class="dossier-tab px-4 py-2 rounded-lg text-xs font-semibold text-[#3c3127] hover:text-[#1e1915] transition">
+              Ch. I Sealed Sites (16)
+            </button>
+          </div>
+        </div>
+
+        <!-- CH II ENTITIES POLAROID / PAPER CARDS -->
+        <div id="dossier-entities" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <article class="paper-card rounded-xl p-5 flex flex-col justify-between" style="transform: rotate(-1deg);">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#7c6a55]">FILE #02-A</span>
+                <span class="wax-seal w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-display font-bold text-amber-100">I</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#1d1712]">The Nameless King</h3>
+              <p class="font-typewriter text-xs text-[#8a1e24] mt-1">"Leave the King alone."</p>
+              <p class="text-sm text-[#3f352b] mt-3 leading-relaxed">
+                Sovereign presence tied to the estate’s portrait hall and the six broken seals. His likeness watches over the Mansion Foyer.
+              </p>
+              <div class="uv-secret mt-3 p-2 rounded bg-emerald-950/90 text-emerald-300 font-mono-tech text-[11px] border border-emerald-400/50">
+                [UV NOTE]: Do not stare at the portrait when the candles dim.
+              </div>
+            </div>
+            <button type="button" data-inspect="king" class="inspect-btn mt-4 w-full py-2 rounded-lg border border-[#b8a586] hover:bg-[#1e1915] hover:text-[#f5efe6] font-mono-tech text-xs font-semibold transition">
+              OPEN CASE FILE →
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="paper-card rounded-xl p-5 flex flex-col justify-between" style="transform: rotate(0.8deg);">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#7c6a55]">FILE #02-B</span>
+                <span class="wax-seal w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-display font-bold text-amber-100">II</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#1d1712]">The Hollow Bride</h3>
+              <p class="font-typewriter text-xs text-[#8a1e24] mt-1">"Veiled silence in the upper wing."</p>
+              <p class="text-sm text-[#3f352b] mt-3 leading-relaxed">
+                A spectral figure wandering the mansion’s quiet halls. Audio cues drop seconds before her silhouette crosses the threshold.
+              </p>
+              <div class="uv-secret mt-3 p-2 rounded bg-emerald-950/90 text-emerald-300 font-mono-tech text-[11px] border border-emerald-400/50">
+                [UV NOTE]: Keep night vision off when crossing the Red Corridor.
+              </div>
+            </div>
+            <button type="button" data-inspect="bride" class="inspect-btn mt-4 w-full py-2 rounded-lg border border-[#b8a586] hover:bg-[#1e1915] hover:text-[#f5efe6] font-mono-tech text-xs font-semibold transition">
+              OPEN CASE FILE →
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="paper-card rounded-xl p-5 flex flex-col justify-between" style="transform: rotate(-0.6deg);">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#7c6a55]">FILE #02-C</span>
+                <span class="wax-seal w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-display font-bold text-amber-100">III</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#1d1712]">The Stringbound</h3>
+              <p class="font-typewriter text-xs text-[#8a1e24] mt-1">"Who turned him back?"</p>
+              <p class="text-sm text-[#3f352b] mt-3 leading-relaxed">
+                Unnatural suspended movement that defies normal patrol rhythms. Tracks players who linger near sealed doors too long.
+              </p>
+              <div class="uv-secret mt-3 p-2 rounded bg-emerald-950/90 text-emerald-300 font-mono-tech text-[11px] border border-emerald-400/50">
+                [UV NOTE]: Listen for tension creaks overhead before unlocking.
+              </div>
+            </div>
+            <button type="button" data-inspect="stringbound" class="inspect-btn mt-4 w-full py-2 rounded-lg border border-[#b8a586] hover:bg-[#1e1915] hover:text-[#f5efe6] font-mono-tech text-xs font-semibold transition">
+              OPEN CASE FILE →
+            </button>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="paper-card rounded-xl p-5 flex flex-col justify-between" style="transform: rotate(1deg);">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#7c6a55]">FILE #02-D</span>
+                <span class="wax-seal w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-display font-bold text-amber-100">IV</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#1d1712]">The Forgotten</h3>
+              <p class="font-typewriter text-xs text-[#8a1e24] mt-1">"You left out a door."</p>
+              <p class="text-sm text-[#3f352b] mt-3 leading-relaxed">
+                Remnants bound beneath the estate’s lower chambers. Linked directly to the omitted chapter of Kaelen Vance’s book.
+              </p>
+              <div class="uv-secret mt-3 p-2 rounded bg-emerald-950/90 text-emerald-300 font-mono-tech text-[11px] border border-emerald-400/50">
+                [UV NOTE]: All six seals must be located to uncover the truth.
+              </div>
+            </div>
+            <button type="button" data-inspect="forgotten" class="inspect-btn mt-4 w-full py-2 rounded-lg border border-[#b8a586] hover:bg-[#1e1915] hover:text-[#f5efe6] font-mono-tech text-xs font-semibold transition">
+              OPEN CASE FILE →
+            </button>
+          </article>
+        </div>
+
+        <!-- CH I 16 SEALED SITES INTERACTIVE BOARD -->
+        <div id="dossier-sites" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2" id="site-filter-bar">
+              <button type="button" data-region="all" class="site-filter px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#1e1915] text-[#f5efe6]">All 16 Sites</button>
+              <button type="button" data-region="europe" class="site-filter px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#dfd2bc] text-[#2b221a] hover:bg-[#d1c0a3]">Europe &amp; Eurasia</button>
+              <button type="button" data-region="asia" class="site-filter px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#dfd2bc] text-[#2b221a] hover:bg-[#d1c0a3]">Asia</button>
+              <button type="button" data-region="americas" class="site-filter px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#dfd2bc] text-[#2b221a] hover:bg-[#d1c0a3]">Americas &amp; Convergence</button>
+            </div>
+            <input id="site-search" type="text" placeholder="Filter 16 sealed sites..."
+              class="px-3.5 py-2 rounded-lg bg-[#faf5eb] border border-[#b8a586] text-xs text-[#1e1915] placeholder:text-[#7c6a55] focus:outline-none focus:ring-2 focus:ring-[#8a1e24]/40 w-full sm:w-60" />
+          </div>
+
+          <div id="sites-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LAZY-LOADED PLAYCANVAS BROWSER THEATER ==================== -->
+    <section id="playcanvas" class="py-20 bg-gradient-to-b from-[#131d2b] to-[#0f1722]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-amber-300">Zero-Install Browser Gameplay</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">PlayCanvas Live Arcade</h2>
+            <p class="text-sm text-slate-300 mt-1.5">
+              Play <strong class="text-white">VOIDWALKER II: The Silent Scream</strong> right here. The 3D engine only streams when you click Launch—keeping homepage load instant.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="fullscreen-game-btn" type="button"
+              class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Fullscreen
+            </button>
+            <a href="https://playcanv.as/b/4e31c745" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/35 transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open Direct Tab
+            </a>
+          </div>
+        </div>
+
+        <!-- Theater Frame -->
+        <div id="playcanvas-shell" class="relative rounded-2xl overflow-hidden border border-amber-400/35 bg-[#152030] shadow-2xl aspect-video">
+          <!-- Idle Poster (Lazy-Load Gate) -->
+          <div id="playcanvas-poster" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+            <img src="./ch2_mansion_skull.jpg" alt="VOIDWALKER II PlayCanvas Preview"
+              class="absolute inset-0 w-full h-full object-cover opacity-35" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f1621]/95 via-[#0f1621]/65 to-[#0f1621]/75"></div>
+
+            <div class="relative z-10 max-w-lg space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono-tech text-[11px]">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i> ON-DEMAND STREAM • 0 MB LOADED UNTIL CLICK
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">VOIDWALKER II — PlayCanvas Build</h3>
+              <p class="text-sm text-slate-300">
+                Click below to stream the live 3D build (<code class="text-amber-300">playcanv.as/b/4e31c745</code>). Use headphones for directional audio cues.
+              </p>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button id="launch-playcanvas-btn" type="button"
+                  class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-xl shadow-amber-500/25 transition">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  Launch Browser Build Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Iframe Mount -->
+          <div id="playcanvas-mount" class="hidden w-full h-full"></div>
+        </div>
+
+        <!-- Controls Strip -->
+        <div class="grid sm:grid-cols-3 gap-4 mt-5">
+          <div class="bg-[#182434] border border-slate-600/35 rounded-xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0">
+              <i data-lucide="keyboard" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-semibold text-white">Movement &amp; Look</div>
+              <div class="text-slate-400">WASD to Move • Mouse to Look • E to Interact</div>
+            </div>
+          </div>
+          <div class="bg-[#182434] border border-slate-600/35 rounded-xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0">
+              <i data-lucide="flashlight" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-semibold text-white">Night Vision &amp; Stealth</div>
+              <div class="text-slate-400">Conserve battery • Watch for flickering candles</div>
+            </div>
+          </div>
+          <div class="bg-[#182434] border border-slate-600/35 rounded-xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-semibold text-white">Performance Tip</div>
+              <div class="text-slate-400">Hardware acceleration ON for smooth 60 FPS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. UNIFIED WINDOWS DOWNLOAD HUB & CREATOR LINK CONFIG ==================== -->
+    <section id="downloads" class="py-20 bg-[#152030] border-t border-slate-400/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono-tech text-xs uppercase tracking-[0.2em] text-emerald-300">Unmodified Standalone Builds</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Windows Download Hub</h2>
+            <p class="text-sm text-slate-300 mt-1.5 max-w-2xl">
+              Original `.exe` binaries are preserved unmodified and served via GitHub Releases / itch.io so the website stays fast while supporting 242 MB+ downloads for free.
+            </p>
+          </div>
+          <button id="open-creator-config-btn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono-tech bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-400/40 transition self-start">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            Creator Link Manager (Attach .exe URLs)
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Chapter I Download Card -->
+          <div class="bg-[#1b293b] border border-emerald-400/30 rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-xl">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono-tech text-[11px] text-emerald-300 uppercase">Chapter I • Windows PC</span>
+                  <h3 class="font-display text-2xl font-bold text-white mt-1">VOIDWALKER (100K Proof)</h3>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 font-mono-tech text-xs font-semibold shrink-0">28 MB</span>
+              </div>
+
+              <div class="bg-[#111b27] rounded-xl p-3.5 border border-slate-700/80 space-y-2 text-xs font-mono-tech">
+                <div class="flex justify-between text-slate-300">
+                  <span>Filename:</span><span class="text-white">VOIDWALKER.exe</span>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>Integrity:</span><span class="text-emerald-300">Unmodified Original Binary</span>
+                </div>
+                <div class="pt-1 border-t border-slate-700/60">
+                  <div class="flex items-center justify-between text-slate-400 mb-1">
+                    <span>SHA-256 Checksum</span>
+                    <button id="copy-sha-btn" type="button" class="text-emerald-300 hover:underline">Copy Hash</button>
+                  </div>
+                  <div class="text-[10px] text-slate-300 break-all">2e29ba1dd0547f45bed1859a7fea927280f1235a171ad1bac29f4b0a1697cc86</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span id="ch1-link-badge" class="font-mono-tech text-[11px] text-amber-300">Ready for GitHub Releases URL</span>
+              <button id="download-ch1-btn" type="button"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Ch. I
+              </button>
+            </div>
+          </div>
+
+          <!-- Chapter II Download Card -->
+          <div class="bg-[#1b293b] border border-amber-400/35 rounded-2xl p-6 flex flex-col justify-between gap-6 shadow-xl">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono-tech text-[11px] text-amber-300 uppercase">Chapter II • Windows PC</span>
+                  <h3 class="font-display text-2xl font-bold text-white mt-1">VOIDWALKER II: Silent Scream</h3>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-200 font-mono-tech text-xs font-semibold shrink-0">~242 MB</span>
+              </div>
+
+              <div class="bg-[#111b27] rounded-xl p-3.5 border border-slate-700/80 space-y-2 text-xs font-mono-tech">
+                <div class="flex justify-between text-slate-300">
+                  <span>Host Target:</span><span class="text-amber-200">GitHub Releases (2 GiB/file free)</span>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>Browser Alt:</span><span class="text-white">Live on PlayCanvas Above</span>
+                </div>
+                <div class="pt-1 border-t border-slate-700/60 text-slate-400 leading-relaxed">
+                  Exceeds GitHub's 100 MB repo push cap—attach via <strong class="text-slate-200">GitHub Releases</strong> (allows up to 2 GB per file free, unlimited downloads) or itch.io and paste the URL in Creator Link Manager.
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span id="ch2-link-badge" class="font-mono-tech text-[11px] text-amber-300">Awaiting Release URL</span>
+              <button id="download-ch2-btn" type="button"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Ch. II
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CHAPTER III TEASER BANNER (ZERO SPOILERS) ==================== -->
+    <section id="chapter3" class="relative py-20 overflow-hidden border-t border-indigo-400/20">
+      <img src="./ch3_broadcast.jpg" alt="VOIDWALKER III Teaser"
+        class="absolute inset-0 w-full h-full object-cover opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#101628]/95 via-[#141c33]/85 to-[#101628]/95"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono-tech text-xs">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          FUTURE CHAPTER • COMING SOON
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wider">
+          VOIDWALKER III: ONE LAST STREAM
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+          The next transmission from KS_5G1 Productions is currently in development. No spoilers—bookmark this portal for official announcements.
+        </p>
+        <div class="pt-2">
+          <button id="notify-ch3-btn" type="button"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/25 transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notify-ch3-text">Track Chapter III Updates</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 bg-[#0c121b] border-t border-slate-700/40 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold tracking-widest text-slate-200">VOIDWALKER</span>
+          <span>•</span>
+          <span>KS_5G1 Productions</span>
+        </div>
+        <div class="font-mono-tech text-[11px] text-slate-500">
+          Lightweight Portal Architecture • Heavy Builds &amp; PlayCanvas Load Strictly On Demand
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CASE FILE INSPECTION MODAL -->
+  <div id="dossier-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#f6efe2] text-[#1e1915] border-2 border-[#b8a586] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#cbbba0] pb-3">
+        <div>
+          <div id="modal-tag" class="font-mono-tech text-[11px] uppercase tracking-widest text-[#8a1e24] font-semibold"></div>
+          <h3 id="modal-title" class="font-display text-2xl font-bold mt-0.5"></h3>
+        </div>
+        <button id="close-dossier-modal" type="button" class="p-1.5 rounded-lg hover:bg-[#e5d8c2] transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modal-quote" class="font-typewriter text-sm text-[#8a1e24]"></p>
+      <p id="modal-body" class="text-sm text-[#382e25] leading-relaxed"></p>
+      <div id="modal-meta" class="p-3 rounded-lg bg-[#e9decb] font-mono-tech text-xs text-[#4a3d31]"></div>
+    </div>
+  </div>
+
+  <!-- CREATOR LINK MANAGER MODAL -->
+  <div id="creator-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#182434] text-slate-100 border border-amber-400/35 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-700 pb-3">
+        <div>
+          <div class="font-mono-tech text-[11px] uppercase tracking-widest text-amber-300">KS_5G1 Creator Config</div>
+          <h3 class="font-display text-xl font-bold mt-0.5">Attach Direct .exe Download URLs</h3>
+        </div>
+        <button id="close-creator-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-700 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Upload your 28 MB Chapter I and ~242 MB Chapter II `.exe` files to <strong class="text-white">GitHub Releases</strong> (free up to 2 GB/file) or <strong class="text-white">itch.io / Google Drive</strong>, then paste their links below to activate instant downloads in this preview.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label for="input-ch1-url" class="block font-mono-tech text-[11px] text-emerald-300 mb-1">Chapter I (.exe) Direct URL</label>
+          <input id="input-ch1-url" type="url" placeholder="https://github.com/kshitizsri2011-blip/.../releases/download/v1.0/VOIDWALKER.exe"
+            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label for="input-ch2-url" class="block font-mono-tech text-[11px] text-amber-300 mb-1">Chapter II (~242 MB .exe) Direct URL</label>
+          <input id="input-ch2-url" type="url" placeholder="https://github.com/kshitizsri2011-blip/.../releases/download/v1.0/VOIDWALKER_II.exe"
+            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="input-trailer1-url" class="block font-mono-tech text-[11px] text-red-300 mb-1">Chapter I Trailer URL (YouTube or Direct .mp4)</label>
+          <input id="input-trailer1-url" type="url" placeholder="https://youtu.be/... or GitHub Releases .mp4 URL"
+            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-red-400" />
+        </div>
+        <div>
+          <label for="input-trailer2-url" class="block font-mono-tech text-[11px] text-red-300 mb-1">Chapter II Trailer URL (YouTube or Direct .mp4)</label>
+          <input id="input-trailer2-url" type="url" placeholder="https://youtu.be/... or GitHub Releases .mp4 URL"
+            class="w-full px-3 py-2 rounded-lg bg-[#0f1722] border border-slate-600 text-xs text-white focus:outline-none focus:border-red-400" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="save-creator-links" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+          Save &amp; Activate Links
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-xs font-mono-tech text-amber-100 shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // KS_5G1 PRODUCTIONS — SITE CONFIG (Paste GitHub Releases URLs here to ship)
+    // =========================================================================
+    const SITE_CONFIG = {
+      playcanvasUrl: "https://playcanv.as/b/4e31c745",
+      ch1DownloadUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe", // e.g. https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER.exe
+      ch2DownloadUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_Standalone.exe", // e.g. https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II.exe
+      ch1TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/voidwalker_trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
+      ch2TrailerUrl: "https://github.com/kshitizsri2011-blip/voidwalker-official/releases/download/v1.0/VOIDWALKER_II_PlayCanvas_Trailer.mp4",  // YouTube URL or direct GitHub Releases .mp4 URL
+      ch1Sha256: "2e29ba1dd0547f45bed1859a7fea927280f1235a171ad1bac29f4b0a1697cc86"
+    };
+
+    const HERO_PRESETS = {
+      ch1: {
+        img: "./ch1_bunker.jpg",
+        tagline: "Chapter I: 100K Proof Edition — Follow Kaelen Vance (@VoidVlogs) across sixteen sealed historical and paranormal zones with a 0.5%/s non-recharging Hi-8 IR camcorder."
+      },
+      ch2: {
+        img: "./hero_mansion_twilight.jpg",
+        tagline: "From Kaelen Vance’s 100K proof stream across sixteen sealed sites to the candlelit corridors of the Nameless King’s estate. Play Chapter II directly in your browser or download the standalone Windows builds."
+      },
+      ch3: {
+        img: "./ch3_broadcast.jpg",
+        tagline: "VOIDWALKER III: One Last Stream — Coming Soon from KS_5G1 Productions. Signal locked to keep the third chapter completely spoiler-free."
+      }
+    };
+
+    const NOTEBOOK_ENTRIES = {
+      stream: "\"LIVE FEED — 100K PROOF RUN: Chat thinks the bunkers are staged. Battery drains at 0.5% per second—once the green goes out, we walk blind.\"",
+      blog: "\"URBEX LOG #14: Sixteen sealed gates mapped across Europe, Asia, and the Americas. Every door has a warning; none of them stopped the view counter.\"",
+      book: "\"PUBLISHED EDITION — AFTERWORD: I wrote down everything I survived across all sixteen zones. Except one door. Some doors shouldn't be printed.\""
+    };
+
+    const ENTITY_FILES = {
+      king: {
+        tag: "CHAPTER II // FILE #02-A",
+        title: "The Nameless King",
+        quote: "\"Leave the King alone. You found his portrait.\"",
+        body: "The dominant presence behind the six seals of the estate. His portrait anchors the Mansion Foyer, and disturbing his domain escalates every encounter across the wing.",
+        meta: "KNOWN ZONES: Mansion Foyer • Portrait Hall • Six Seals Chamber"
+      },
+      bride: {
+        tag: "CHAPTER II // FILE #02-B",
+        title: "The Hollow Bride",
+        quote: "\"When the floorboards stop creaking, she is already behind the curtain.\"",
+        body: "A mournful apparition stalking the upper corridors and Red Corridor. Relies on sudden silence rather than loud pursuit.",
+        meta: "KNOWN ZONES: Red Corridor • Upper Gallery • Sealed Bridal Wing"
+      },
+      stringbound: {
+        tag: "CHAPTER II // FILE #02-C",
+        title: "The Stringbound",
+        quote: "\"Who turned him back?\"",
+        body: "An entity moving with unnatural suspended tension. Reacts aggressively to light sources and players lingering near locked passageways.",
+        meta: "KNOWN ZONES: Service Stairwells • Storage Wing • Vault Passages"
+      },
+      forgotten: {
+        tag: "CHAPTER II // FILE #02-D",
+        title: "The Forgotten",
+        quote: "\"I read your book, Kaelen. You left out a door.\"",
+        body: "Those erased from Kaelen's published account, waiting behind the omitted threshold beneath the mansion.",
+        meta: "KNOWN ZONES: Sub-Basement • Omitted Doorway • Final Convergence"
+      }
+    };
+
+    const SEALED_SITES = [
+      { id: "01", name: "Bavaria 1945 Bunker 'Walküre'", region: "europe", note: "Reinforced subterranean command shaft." },
+      { id: "02", name: "USSR Kola Superdeep Caves", region: "europe", note: "Acoustic anomalies logged below borehole." },
+      { id: "03", name: "Unit 731 Bio-Containment Wing", region: "asia", note: "Sealed quarantine corridor, zero power." },
+      { id: "04", name: "Pripyat Hospital Basement", region: "europe", note: "High static interference on Hi-8 lens." },
+      { id: "05", name: "Paris Catacombs Gate IX", region: "europe", note: "Unmapped limestone ossuary junction." },
+      { id: "06", name: "Poveglia Plague Asylum", region: "europe", note: "Lagoon ward closed since final evacuation." },
+      { id: "07", name: "Derinkuyu 18th Sub-Level", region: "asia", note: "Deepest carved ventilation shaft." },
+      { id: "08", name: "MKUltra Sub-Project 68 Ward", region: "americas", note: "Soundproof observation cells." },
+      { id: "09", name: "Aralsk-7 Kantubek Bio-Vault", region: "asia", note: "Abandoned island research complex." },
+      { id: "10", name: "Hashima Coal Shaft No. 9", region: "asia", note: "Flooded sea-floor elevator shaft." },
+      { id: "11", name: "Dyatlov Weather Station", region: "europe", note: "Sub-zero ridge relay post." },
+      { id: "12", name: "Hoia Baciu Radar Bunker", region: "europe", note: "Circular clearing perimeter bunker." },
+      { id: "13", name: "Area 51 S-4 Sub-Hangar", region: "americas", note: "Restricted subterranean bay." },
+      { id: "14", name: "Aokigahara Shrine Lava Tubes", region: "asia", note: "Magnetic compass drift inside cavern." },
+      { id: "15", name: "Tunguska 1908 Crater Vault", region: "europe", note: "Shattered timber perimeter bunker." },
+      { id: "16", name: "The 100K Broadcast Convergence", region: "americas", note: "Final live transmission threshold." }
+    ];
+
+    // State
+    let nvActive = false;
+    let nvBattery = 100.0;
+    let nvTimer = null;
+    let audioCtx = null;
+    let audioGain = null;
+    let audioOn = false;
+    let activeRegion = "all";
+    let ch3Tracked = false;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    // Load saved creator links if any
+    try {
+      const saved = JSON.parse(localStorage.getItem("vw_creator_links") || "{}");
+      if (saved.ch1) SITE_CONFIG.ch1DownloadUrl = saved.ch1;
+      if (saved.ch2) SITE_CONFIG.ch2DownloadUrl = saved.ch2;
+      if (saved.t1) SITE_CONFIG.ch1TrailerUrl = saved.t1;
+      if (saved.t2) SITE_CONFIG.ch2TrailerUrl = saved.t2;
+    } catch (_) {}
+
+    function refreshLinkBadges() {
+      const b1 = document.getElementById("ch1-link-badge");
+      const b2 = document.getElementById("ch2-link-badge");
+      b1.textContent = SITE_CONFIG.ch1DownloadUrl ? "Direct Release Link Active" : "Ready for GitHub Releases URL";
+      b1.className = "font-mono-tech text-[11px] " + (SITE_CONFIG.ch1DownloadUrl ? "text-emerald-300" : "text-amber-300");
+      b2.textContent = SITE_CONFIG.ch2DownloadUrl ? "Direct Release Link Active" : "Awaiting Release URL";
+      b2.className = "font-mono-tech text-[11px] " + (SITE_CONFIG.ch2DownloadUrl ? "text-emerald-300" : "text-amber-300");
+    }
+
+    // Hero chapter atmosphere switcher
+    document.querySelectorAll(".hero-ch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ch = btn.dataset.heroChapter;
+        document.body.dataset.theme = ch;
+        const preset = HERO_PRESETS[ch];
+        document.getElementById("hero-bg-img").src = preset.img;
+        document.getElementById("hero-tagline").textContent = preset.tagline;
+
+        document.querySelectorAll(".hero-ch-btn").forEach(b => {
+          b.classList.remove("border-amber-400/70", "bg-amber-500/10", "border-emerald-400/70", "bg-emerald-500/10", "border-indigo-400/70", "bg-indigo-500/10");
+          b.classList.add("border-slate-600/40", "bg-slate-900/55");
+        });
+        btn.classList.remove("border-slate-600/40", "bg-slate-900/55");
+        if (ch === "ch1") btn.classList.add("border-emerald-400/70", "bg-emerald-500/10");
+        if (ch === "ch2") btn.classList.add("border-amber-400/70", "bg-amber-500/10");
+        if (ch === "ch3") btn.classList.add("border-indigo-400/70", "bg-indigo-500/10");
+
+        switchChapterTab(ch);
+      });
+    });
+
+    // Chapter tabs
+    function switchChapterTab(ch) {
+      document.querySelectorAll(".chapter-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("panel-" + ch).classList.remove("hidden");
+      document.querySelectorAll(".chapter-tab").forEach(t => {
+        const active = t.dataset.tab === ch;
+        t.className = "chapter-tab px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition " +
+          (active ? "bg-amber-500 text-slate-950 shadow" : "text-slate-300 hover:text-white");
+      });
+    }
+    document.querySelectorAll(".chapter-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchChapterTab(tab.dataset.tab));
+    });
+
+    // Creator Notebook tabs (Chapter I)
+    document.querySelectorAll(".nb-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.nb;
+        document.getElementById("notebook-text").textContent = NOTEBOOK_ENTRIES[key];
+        document.querySelectorAll(".nb-btn").forEach(b => {
+          b.className = "nb-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 border border-slate-700";
+        });
+        btn.className = "nb-btn px-2.5 py-1 rounded text-[11px] font-mono-tech bg-emerald-500/25 text-emerald-200 border border-emerald-400/40";
+      });
+    });
+
+    // Dossier tabs (Entities vs 16 Sites)
+    document.querySelectorAll(".dossier-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const which = tab.dataset.dossier;
+        document.getElementById("dossier-entities").classList.toggle("hidden", which !== "entities");
+        document.getElementById("dossier-sites").classList.toggle("hidden", which !== "sites");
+        document.querySelectorAll(".dossier-tab").forEach(t => {
+          const active = t.dataset.dossier === which;
+          t.className = "dossier-tab px-4 py-2 rounded-lg text-xs font-semibold transition " +
+            (active ? "bg-[#1e1915] text-[#f5efe6] shadow" : "text-[#3c3127] hover:text-[#1e1915]");
+        });
+      });
+    });
+
+    // Render 16 Sealed Sites
+    function renderSites() {
+      const q = (document.getElementById("site-search").value || "").toLowerCase().trim();
+      const filtered = SEALED_SITES.filter(s => {
+        const matchReg = activeRegion === "all" || s.region === activeRegion;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.note.toLowerCase().includes(q);
+        return matchReg && matchQ;
+      });
+      const grid = document.getElementById("sites-grid");
+      grid.innerHTML = filtered.map(s => `
+        <div class="paper-card rounded-xl p-4">
+          <div class="flex items-center justify-between font-mono-tech text-[10px] text-[#8a1e24] mb-1">
+            <span>SITE #${s.id}</span>
+            <span class="uppercase">${s.region}</span>
+          </div>
+          <div class="font-display font-bold text-sm text-[#1d1712]">${s.name}</div>
+          <p class="text-xs text-[#4a3e32] mt-1.5">${s.note}</p>
+          <div class="uv-secret mt-2 text-[10px] font-mono-tech text-emerald-800 bg-emerald-100 px-2 py-1 rounded">
+            [IR LOG]: Signal verified on 100K stream tape.
+          </div>
+        </div>
+      `).join("") || `<div class="col-span-full text-center py-8 font-mono-tech text-xs text-[#5c4e40]">No sealed sites match "${q}".</div>`;
+    }
+    document.querySelectorAll(".site-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeRegion = btn.dataset.region;
+        document.querySelectorAll(".site-filter").forEach(b => {
+          b.className = "site-filter px-3 py-1.5 rounded-lg text-xs font-mono-tech " +
+            (b.dataset.region === activeRegion ? "bg-[#1e1915] text-[#f5efe6]" : "bg-[#dfd2bc] text-[#2b221a] hover:bg-[#d1c0a3]");
+        });
+        renderSites();
+      });
+    });
+    document.getElementById("site-search").addEventListener("input", renderSites);
+
+    // Case File Modal
+    document.querySelectorAll(".inspect-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const data = ENTITY_FILES[btn.dataset.inspect];
+        if (!data) return;
+        document.getElementById("modal-tag").textContent = data.tag;
+        document.getElementById("modal-title").textContent = data.title;
+        document.getElementById("modal-quote").textContent = data.quote;
+        document.getElementById("modal-body").textContent = data.body;
+        document.getElementById("modal-meta").textContent = data.meta;
+        document.getElementById("dossier-modal").classList.remove("hidden");
+      });
+    });
+    document.getElementById("close-dossier-modal").addEventListener("click", () => {
+      document.getElementById("dossier-modal").classList.add("hidden");
+    });
+
+    // IR Night-Vision Camcorder Toggle (0.5%/s battery drain)
+    function updateNvUi() {
+      document.body.classList.toggle("nv-active", nvActive);
+      const dot = document.getElementById("nv-status-dot");
+      dot.className = "w-1.5 h-1.5 rounded-full " + (nvActive ? "bg-emerald-400 animate-pulse" : "bg-slate-500");
+      document.getElementById("nv-battery-pct").textContent = nvBattery.toFixed(1) + "%";
+      document.getElementById("nv-battery-bar").style.width = nvBattery + "%";
+    }
+
+    function toggleNightVision() {
+      nvActive = !nvActive;
+      if (nvActive) {
+        if (nvBattery <= 0) nvBattery = 100.0;
+        clearInterval(nvTimer);
+        nvTimer = setInterval(() => {
+          nvBattery = Math.max(0, nvBattery - 0.5);
+          const now = new Date();
+          document.getElementById("nv-timecode").textContent = now.toTimeString().slice(0, 8) + ":14";
+          updateNvUi();
+          if (nvBattery <= 0) {
+            nvActive = false;
+            clearInterval(nvTimer);
+            updateNvUi();
+            showToast("IR Battery depleted (0.0%). Click IR LENS to swap cell.");
+          }
+        }, 1000);
+        showToast("IR Night-Vision ON — UV notes revealed on Dossier cards.");
+      } else {
+        clearInterval(nvTimer);
+      }
+      updateNvUi();
+    }
+    document.getElementById("toggle-nv-btn").addEventListener("click", toggleNightVision);
+    document.getElementById("hero-nv-cta").addEventListener("click", toggleNightVision);
+    document.getElementById("nv-recharge-btn").addEventListener("click", () => {
+      nvBattery = 100.0;
+      updateNvUi();
+      showToast("Fresh IR battery cell loaded (100.0%).");
+    });
+
+    // Atmospheric Web Audio Drone (subtle, user-triggered)
+    document.getElementById("toggle-audio-btn").addEventListener("click", () => {
+      audioOn = !audioOn;
+      const lbl = document.getElementById("audio-label");
+      const icon = document.getElementById("audio-icon");
+      if (audioOn) {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            audioGain = audioCtx.createGain();
+            osc1.type = "sine"; osc1.frequency.value = 55;
+            osc2.type = "triangle"; osc2.frequency.value = 82.4;
+            filter.type = "lowpass"; filter.frequency.value = 180;
+            audioGain.gain.value = 0.04;
+            osc1.connect(filter); osc2.connect(filter);
+            filter.connect(audioGain); audioGain.connect(audioCtx.destination);
+            osc1.start(); osc2.start();
+          } else if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          audioGain.gain.setTargetAtTime(0.045, audioCtx.currentTime, 0.3);
+        } catch (_) {}
+        lbl.textContent = "AUDIO ON";
+        icon.setAttribute("data-lucide", "volume-2");
+        showToast("Ambient horror soundscape active.");
+      } else {
+        if (audioCtx && audioGain) {
+          audioGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
+        }
+        lbl.textContent = "AUDIO OFF";
+        icon.setAttribute("data-lucide", "volume-x");
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Lazy-Load PlayCanvas Build
+    document.getElementById("launch-playcanvas-btn").addEventListener("click", () => {
+      const mount = document.getElementById("playcanvas-mount");
+      const poster = document.getElementById("playcanvas-poster");
+      mount.innerHTML = `<iframe id="pc-iframe" src="${SITE_CONFIG.playcanvasUrl}" title="VOIDWALKER II PlayCanvas" class="w-full h-full border-0" allow="autoplay; fullscreen; pointer-lock" allowfullscreen></iframe>`;
+      poster.classList.add("hidden");
+      mount.classList.remove("hidden");
+      document.getElementById("fullscreen-game-btn").classList.remove("hidden");
+      showToast("Streaming VOIDWALKER II from PlayCanvas...");
+    });
+
+    document.getElementById("fullscreen-game-btn").addEventListener("click", () => {
+      const shell = document.getElementById("playcanvas-shell");
+      if (shell.requestFullscreen) shell.requestFullscreen();
+    });
+
+    // Copy SHA-256
+    document.getElementById("copy-sha-btn").addEventListener("click", () => {
+      const hash = SITE_CONFIG.ch1Sha256;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hash).then(() => showToast("SHA-256 checksum copied."));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = hash; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast("SHA-256 checksum copied.");
+      }
+    });
+
+    // Creator Link Manager Modal
+    function openCreatorModal() {
+      document.getElementById("input-ch1-url").value = SITE_CONFIG.ch1DownloadUrl;
+      document.getElementById("input-ch2-url").value = SITE_CONFIG.ch2DownloadUrl;
+      document.getElementById("input-trailer1-url").value = SITE_CONFIG.ch1TrailerUrl;
+      document.getElementById("input-trailer2-url").value = SITE_CONFIG.ch2TrailerUrl;
+      document.getElementById("creator-modal").classList.remove("hidden");
+    }
+    document.getElementById("open-creator-config-btn").addEventListener("click", openCreatorModal);
+    document.getElementById("close-creator-modal").addEventListener("click", () => {
+      document.getElementById("creator-modal").classList.add("hidden");
+    });
+    document.getElementById("save-creator-links").addEventListener("click", () => {
+      SITE_CONFIG.ch1DownloadUrl = document.getElementById("input-ch1-url").value.trim();
+      SITE_CONFIG.ch2DownloadUrl = document.getElementById("input-ch2-url").value.trim();
+      SITE_CONFIG.ch1TrailerUrl = document.getElementById("input-trailer1-url").value.trim();
+      SITE_CONFIG.ch2TrailerUrl = document.getElementById("input-trailer2-url").value.trim();
+      try {
+        localStorage.setItem("vw_creator_links", JSON.stringify({
+          ch1: SITE_CONFIG.ch1DownloadUrl,
+          ch2: SITE_CONFIG.ch2DownloadUrl,
+          t1: SITE_CONFIG.ch1TrailerUrl,
+          t2: SITE_CONFIG.ch2TrailerUrl
+        }));
+      } catch (_) {}
+      refreshLinkBadges();
+      selectTrailer(activeTrailerKey);
+      document.getElementById("creator-modal").classList.add("hidden");
+      showToast("Download URLs saved for this session.");
+    });
+
+    document.getElementById("download-ch1-btn").addEventListener("click", () => {
+      if (SITE_CONFIG.ch1DownloadUrl) {
+        window.open(SITE_CONFIG.ch1DownloadUrl, "_blank", "noopener,noreferrer");
+      } else {
+        openCreatorModal();
+        showToast("Paste your GitHub Releases / Drive URL for VOIDWALKER.exe first.");
+      }
+    });
+    document.getElementById("download-ch2-btn").addEventListener("click", () => {
+      if (SITE_CONFIG.ch2DownloadUrl) {
+        window.open(SITE_CONFIG.ch2DownloadUrl, "_blank", "noopener,noreferrer");
+      } else {
+        openCreatorModal();
+        showToast("Attach your ~242 MB GitHub Releases URL for Chapter II first.");
+      }
+    });
+
+    // Chapter III Track toggle
+    document.getElementById("notify-ch3-btn").addEventListener("click", () => {
+      ch3Tracked = !ch3Tracked;
+      document.getElementById("notify-ch3-text").textContent = ch3Tracked
+        ? "Tracking Chapter III (Saved)"
+        : "Track Chapter III Updates";
+      showToast(ch3Tracked ? "VOIDWALKER III added to your watchlist." : "Removed from watchlist.");
+    });
+
+    // Mobile Menu
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
+    });
+
+    // Official Trailers Theater logic
+    const TRAILER_DATA = {
+      ch2: {
+        badge: "OFFICIAL TRAILER II • 01:37",
+        title: "VOIDWALKER II: The Silent Scream — Official PlayCanvas Trailer",
+        sub: "\"I read your book, Kaelen. You left out a door.\" • Mansion Foyer, Red Corridor & The Six Seals.",
+        file: "VOIDWALKER_II_PlayCanvas_Trailer.mp4",
+        img: "./ch2_archway.jpg",
+        locked: false
+      },
+      ch1: {
+        badge: "OFFICIAL TRAILER I • 02:00",
+        title: "VOIDWALKER (100K Proof Edition) — Official Reveal Trailer",
+        sub: "Kaelen Vance (@VoidVlogs) enters sixteen sealed historical & paranormal zones with 0.5%/s IR night vision.",
+        file: "voidwalker_trailer.mp4",
+        img: "./ch1_bunker.jpg",
+        locked: false
+      },
+      ch3: {
+        badge: "TEASER III • COMING SOON",
+        title: "VOIDWALKER III: One Last Stream — Transmission Locked",
+        sub: "In development at KS_5G1 Productions. No footage or story spoilers released yet.",
+        file: "LOCKED // COMING SOON",
+        img: "./ch3_broadcast.jpg",
+        locked: true
+      }
+    };
+    let activeTrailerKey = "ch2";
+    const localTrailerBlobs = { ch1: "", ch2: "" };
+
+    function getTrailerUrl(key) {
+      if (localTrailerBlobs[key]) return localTrailerBlobs[key];
+      if (key === "ch1") return SITE_CONFIG.ch1TrailerUrl;
+      if (key === "ch2") return SITE_CONFIG.ch2TrailerUrl;
+      return "";
+    }
+
+    function toYoutubeEmbed(url) {
+      const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0` : null;
+    }
+
+    function selectTrailer(key) {
+      activeTrailerKey = key;
+      const t = TRAILER_DATA[key];
+      const mount = document.getElementById("trailer-player-mount");
+      const poster = document.getElementById("trailer-poster-view");
+      mount.innerHTML = "";
+      mount.classList.add("hidden");
+      poster.classList.remove("hidden");
+
+      document.getElementById("trailer-poster-img").src = t.img;
+      document.getElementById("trailer-badge").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> ${t.badge}`;
+      document.getElementById("trailer-stage-title").textContent = t.title;
+      document.getElementById("trailer-stage-sub").textContent = t.sub;
+      document.getElementById("trailer-filename").textContent = "File: " + t.file;
+
+      const url = getTrailerUrl(key);
+      const st = document.getElementById("trailer-source-status");
+      if (t.locked) {
+        st.textContent = "Coming Soon • Spoiler-Free";
+      } else if (localTrailerBlobs[key]) {
+        st.textContent = "Local .mp4 Loaded — Ready to Play";
+      } else if (url) {
+        st.textContent = "Stream URL Active — Click Play";
+      } else {
+        st.textContent = "Attach YouTube / .mp4 URL or Test Local .mp4";
+      }
+
+      document.querySelectorAll(".trailer-card").forEach(card => {
+        const active = card.dataset.trailer === key;
+        card.className = "trailer-card text-left p-4 rounded-2xl border transition flex gap-3.5 items-center " +
+          (active ? "border-amber-400/70 bg-amber-500/10 hover:border-amber-300" : "border-slate-600/40 bg-[#182434]/85 hover:border-slate-400/60");
+      });
+    }
+
+    function playActiveTrailer() {
+      const t = TRAILER_DATA[activeTrailerKey];
+      if (t.locked) {
+        showToast("VOIDWALKER III: One Last Stream is Coming Soon — no footage yet.");
+        return;
+      }
+      const url = getTrailerUrl(activeTrailerKey);
+      if (!url) {
+        openCreatorModal();
+        showToast("Paste a YouTube / .mp4 URL—or click 'Test Local .mp4 Here' to play directly from your PC.");
+        return;
+      }
+      const mount = document.getElementById("trailer-player-mount");
+      const poster = document.getElementById("trailer-poster-view");
+      const yt = toYoutubeEmbed(url);
+      if (yt) {
+        mount.innerHTML = `<iframe src="${yt}" title="${t.title}" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        mount.innerHTML = `<video src="${url}" controls autoplay class="w-full h-full bg-black"></video>`;
+      }
+      poster.classList.add("hidden");
+      mount.classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".trailer-card").forEach(c => {
+      c.addEventListener("click", () => selectTrailer(c.dataset.trailer));
+    });
+    document.getElementById("trailer-play-btn").addEventListener("click", playActiveTrailer);
+    document.getElementById("open-trailer-links-btn").addEventListener("click", openCreatorModal);
+    document.getElementById("local-trailer-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const targetKey = activeTrailerKey === "ch3" ? "ch2" : activeTrailerKey;
+      if (localTrailerBlobs[targetKey]) URL.revokeObjectURL(localTrailerBlobs[targetKey]);
+      localTrailerBlobs[targetKey] = URL.createObjectURL(file);
+      selectTrailer(targetKey);
+      playActiveTrailer();
+      showToast(`Playing local trailer: ${file.name}`);
+    });
+
+    // Init
+    selectTrailer("ch2");
+    renderSites();
+    refreshLinkBadges();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
